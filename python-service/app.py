@@ -3,10 +3,7 @@
 from flask import Flask, request, jsonify
 import subprocess
 import os
-from dotenv import load_dotenv, dotenv_values 
-# loading variables from .env file
-load_dotenv() 
-PORT = os.getenv("PORT_WEB_PY_SERVICE")
+PORT = 5004
 from flask_cors import CORS
 
 class Config:
@@ -34,8 +31,8 @@ def run_script():
     if not script_file:
         return jsonify({"error": "Missing script file"}), 400
 
-    script_path = os.path.join("/opt","server-api","scripts", script_file)
-    print(script_path)
+    script_path = os.path.join("/opt","server-api","scripts", script_file,)
+    print(arguments)
     if not os.path.exists(script_path):
         return jsonify({"error": "Script not found"}), 404
 
@@ -44,7 +41,7 @@ def run_script():
     if ext == 'py':
         cmd = ['python3', script_path, arguments]
     elif ext == 'sh':
-        cmd = ['sh', script_path]
+        cmd = ['/bin/sh', script_path, arguments]
     else:
         return jsonify({"error": "Unsupported extension"}), 400
 

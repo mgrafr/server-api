@@ -17,9 +17,9 @@ WORKDIR /fastify
 
 # Donner les droits au dossier /app à l'utilisateur 'node' (présent par défaut dans les images node:alpine)
 RUN chown node:node /fastify
-
+RUN addgroup docker && addgroup node docker
 # Passer à l'utilisateur non-root 'node'
-USER node
+USER root
 
 # Copier package.json et package-lock.json en attribuant la bonne propriété
 COPY --chown=node:node package*.json ./

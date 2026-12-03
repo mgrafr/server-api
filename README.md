@@ -109,7 +109,7 @@ project\
        // le shell le considère comme un seul argument.\
   - [ ] http://**IP SERVEUR**:3004/add_mod_py<NOM DU MODULE PYTHON> // pour ajouter un module à requirements.txt\
        // note : si l'installation est effectuée sous Docker\
-    [ ] http://**IP SERVER**:3004/ct/<CONTAINER NAME>/<COMMAND> // pour stop, start, restart conteneurs\
+    [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/\<COMMAND\> // pour stop, start, restart conteneurs\
        // note : si l'installation est effectuée sous Docker\
   
 ## Installation & exécution

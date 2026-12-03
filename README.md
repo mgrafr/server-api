@@ -33,7 +33,7 @@ project\
 - [ ] http://**IP SERVER**:3004/script/\<SCRIPT_NAME ARG1 ARG2...\> // to run a script\
       // If an argument is composed of several words, it must be surrounded by quotation marks\
       // so that The shell considers it as a single argument.\
- - [ ] http://**IP SERVER**:3004/add_mod_py\<MODULE PYTHON NAME\> // to add a module to requirements.txt\
+ - [ ] http://**IP SERVER**:3004/add_mod_py/\<MODULE PYTHON NAME\> // to add a module to requirements.txt\
       // note: if the installation is done under Docker\
    [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/<COMMAND\> // to stop, start, restart containers\
       // note: if the installation is done under Docker
@@ -104,10 +104,10 @@ project\
  - [ ] http://**IP SERVEUR**:3004/backup_bd // pour sauvegarder les bases de données\
  - [ ] http://**IP SERVER**:3004/upload // téléversement de fichiers db,py,sh,lua, ...\
  - [ ] http://**IP SERVEUR**:3004/restore_bd // pour restaurer les bases de données\
- - [ ] http://**IP SERVEUR**:3004/script/<NOM_SCRIPT ARG1 ARG2...> // pour exécuter un script\
+ - [ ] http://**IP SERVEUR**:3004/script/<NOM_SCRIPT ARG1 ARG2...\> // pour exécuter un script\
        // si un argument est composé de plusieurs mots il faut l’entourer de guillemets pour que\
        // le shell le considère comme un seul argument.\
-  - [ ] http://**IP SERVEUR**:3004/add_mod_py<NOM DU MODULE PYTHON> // pour ajouter un module à requirements.txt\
+  - [ ] http://**IP SERVEUR**:3004/add_mod_py/\<NOM DU MODULE PYTHON\> // pour ajouter un module à requirements.txt\
        // note : si l'installation est effectuée sous Docker\
     [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/\<COMMAND\> // pour stop, start, restart conteneurs\
        // note : si l'installation est effectuée sous Docker\

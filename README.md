@@ -34,6 +34,8 @@ project\
       // If an argument is composed of several words, it must be surrounded by quotation marks\
       // so that The shell considers it as a single argument.\
  - [ ] http://**IP SERVER**:3004/add_mod_py<MODULE PYTHON NAME> // to add a module to requirements.txt\
+      // note: if the installation is done under Docker\
+   [ ] http://**IP SERVER**:3004/ct/<CONTAINER NAME>/<COMMAND> // to stop, start, restart containers\
       // note: if the installation is done under Docker
 
 ## Installation & execution
@@ -106,7 +108,9 @@ project\
        // si un argument est composé de plusieurs mots il faut l’entourer de guillemets pour que\
        // le shell le considère comme un seul argument.\
   - [ ] http://**IP SERVEUR**:3004/add_mod_py<NOM DU MODULE PYTHON> // pour ajouter un module à requirements.txt\
-       // note : si l'installation est effectuée sous Docker
+       // note : si l'installation est effectuée sous Docker\
+    [ ] http://**IP SERVER**:3004/ct/<CONTAINER NAME>/<COMMAND> // pour stop, start, restart conteneurs\
+       // note : si l'installation est effectuée sous Docker\
   
 ## Installation & exécution
  **importannt:l’installation doit être faite sur le serveur hebergeant Gladys assitant** \

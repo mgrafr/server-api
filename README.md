@@ -30,10 +30,10 @@ project\
 - [ ] http://**IP SERVER**:3004/backup_bd // to back up databases\
 - [ ] http://**IP SERVER**:3004/upload // uploading db, py, sh, lua files, ...\
 - [ ] http://**IP SERVER**:3004/restore_bd // to restore databases\
-- [ ] http://**IP SERVER**:3004/script/<SCRIPT_NAME ARG1 ARG2...> // to run a script\
+- [ ] http://**IP SERVER**:3004/script/\<SCRIPT_NAME ARG1 ARG2...\> // to run a script\
       // If an argument is composed of several words, it must be surrounded by quotation marks\
       // so that The shell considers it as a single argument.\
- - [ ] http://**IP SERVER**:3004/add_mod_py<MODULE PYTHON NAME> // to add a module to requirements.txt\
+ - [ ] http://**IP SERVER**:3004/add_mod_py\<MODULE PYTHON NAME\> // to add a module to requirements.txt\
       // note: if the installation is done under Docker\
    [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/<COMMAND\> // to stop, start, restart containers\
       // note: if the installation is done under Docker

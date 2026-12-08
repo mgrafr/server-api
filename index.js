@@ -15,7 +15,6 @@ const fs = require('fs')
 const fsPromises = require('fs').promises;
 const axios = require('axios');
 const { spawn } = require('child_process');
-// const vm = require('vm');
 const list_name = ['server-api', 'python-service', 'lua','js']; 
 
 // Register multipart plugin for file uploads
@@ -30,6 +29,12 @@ fastify.register(fastifyStatic, {
   root: '/opt/server-api/backups',
   prefix: '/opt/server-api/backups/', // Optionnel : préfixe pour vos URL (ex: /public/mon-fichier.pdf)
 });
+
+function isURL(str) {
+     var urlRegex = '^(?!mailto:)(?:(?:http|https|ftp)://)(?:\\S+(?::\\S*)?@)?(?:(?:(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[0-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z\\u00a1-\\uffff0-9]+-?)*[a-z\\u00a1-\\uffff0-9]+)(?:\\.(?:[a-z\\u00a1-\\uffff0-9]+-?)*[a-z\\u00a1-\\uffff0-9]+)*(?:\\.(?:[a-z\\u00a1-\\uffff]{2,})))|localhost)(?::\\d{2,5})?(?:(/|\\?|#)[^\\s]*)?$';
+     var url = new RegExp(urlRegex, 'i');
+     return  url.test(str);
+}
 
 function postContainer(containerName,sours) {
   switch (sours) {
@@ -224,7 +229,6 @@ switch (ext) {
   }    
 })
 
-
 fastify.get('/upload', async (request, reply) => {
   reply.type('text/html').send(`
     <!DOCTYPE html>
@@ -243,6 +247,34 @@ fastify.get('/upload', async (request, reply) => {
     </html>
   `);
 });
+
+fastify.get('/add_mod_js', async (request, reply) => {
+  const url = request.query.url.trim();
+if (!url || !isURL(url)) {
+  
+    return reply.code(400).send({ erreur: 'URL invalide.' });
+  }
+// Chemin vers le répertoire js/node_modules
+  const uploadModjs = path.join(process.cwd(), 'js', 'node_modules');
+console.log("url="+url+" uploadModjs="+uploadModjs);
+  try {
+    console.log(`Download ${url} ...`)
+    await exec(`git clone -b ${url} ${uploadModjs}`);
+    console.log(`${url} added successfully!`)
+  } catch (error) {
+    console.error(error);}
+  return {
+      succes: true,
+      message: `Module "${url}" ajouté avec succès.`,
+      }
+ });
+
+
+
+
+
+
+
 
 fastify.get('/add_mod_py/:texte', async (request, reply) => {
   // Validation de sécurité : empêche l'injection de commandes ou de caractères invalides

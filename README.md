@@ -22,8 +22,8 @@ project\
 │  │  ├─ requirements.txt\
 │  ├─ lua   # Serveur LUA  \
 │  │  ├─ app.lua # LUA server docker\
-│  │  ├─ modules/ contient les scripts js téléversés\
-│  │  │  ├─ file.lua (file containing the Lua scripts)\
+│  │  ├─ modules/  containing the Lua scripts\
+│  │  │  ├─ file.lua \
 │  ├─ scripts/  External scripts (.py, .sh, .lua)\
 │  │  ├─ test.py\
 │  │  ├─ test.sh\
@@ -100,8 +100,8 @@ project\
  │  │  ├─ app.py // Flask\
  │  │  ├─ requirements.txt\
  │  ├─ lua   Serveur LUA Seulement Conteneur Docker\
- │  ├─ modules/ contient les scripts js téléversés\ 
- │  │  │  ├─ file.lua\ 
+ │  │  ├─ modules/ contains the uploaded js scripts\
+ │  │  │  ├─ file.lua \
  │  ├─ scripts/         Scripts externes (.py, .sh,)\
  │  │  ├─ test.py\
  │  │  ├─ test.sh\

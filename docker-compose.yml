@@ -7,9 +7,9 @@ services:
       - NODE_ENV=production
       - user=root
     volumes:
-      - ./scripts:/scripts
-      -  /opt/server-api/backups:/opt/server-api/backups
-      -  /opt/server-api:/opt/server-api
-      -  /var/lib/gladysassistant:/var/lib/gladysassistant
+      - /opt/server-api/scripts:/opt/server-api/scripts
+      - /opt/server-api/backups:/opt/server-api/backups
+      - /opt/server-api:/opt/server-api
+      - /var/lib/gladysassistant:/var/lib/gladysassistant
     restart: unless-stopped
 

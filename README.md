@@ -11,17 +11,22 @@ project\
 ├─ server-api *fastify* //# Code Fastify\
 │   ├─ index.js\
 │   ├─ package.json\
+├─ js   # API docker (Docker container) \
+│   ├─ server.js\
+│   ├─ modules\ contains the uploaded js scripts
+│   │   ├─ test.js\
+│   ├─ node_modules\ for the imported modules
 ├─ python-service/  # API Python (container docker)\
 │   ├─ gunicorn  # web server security\ │  
-├─ app.py # Flask\
+│   ├─ app.py # Flask\
 │   ├─ requirements.txt\
-├─ lua   # Serveur LUA  \
+    ├─ lua   # Serveur LUA  \
 │   ├─ app.lua # LUA server docker\
-│   ├─ file.lua (file containing the Lua script)\
-├─ scripts     External scripts (.py, .sh, .lua)\
+│   ├─ modules/\ contient les scripts js téléversés\
+│   │  ├─ file.lua (file containing the Lua scripts)\
+├─ scripts  External scripts (.py, .sh, .lua)\
 │   ├─ test.py\
 │   ├─ test.sh\
-│   ├─ main.lua\
 ├─ server-api-compose.yml\
 ├─ .env
 
@@ -83,21 +88,25 @@ Ce serveur node js permet:\
 
 project\
  ├─ server-api *fastify*    # Code Fastify\
- │   ├─ server.js\
- │   ├─ package.json\
- ├─ python-service   # API Python (Conteneur Docker) \
- │   ├─ gunicorn //  sécurisation serveur web\
- │   ├─ app.py // Flask\
- │   ├─ app.py\
- │   ├─ requirements.txt\
- ├─ lua   # Serveur LUA (Seulement Conteneur Docker) \
- │   ├─ file.lua    (fichier contenant le script lua)\
- ├─ scripts         Scripts externes (.py, .sh, .lua)\
- │   ├─ test.py\
- │   ├─ test.sh\
- │   ├─ main.lua\
- ├─ server-api-compose.yml\
- ├─ .env
+ │  ├─ index.js\
+ │  ├─ package.json\
+ │  ├─ js   # API docker (Conteneur Docker) \
+ │  │  ├─ server.js\
+ │  │  ├─ modules/ contient les scripts js téléversés\
+ │  │  │  ├─ test.js\
+ │  │  ├─ node_modules\ pour les modules importés\
+ │  ├─ python-service   # API Python (Conteneur Docker) \
+ │  │  ├─ gunicorn //  sécurisation serveur web\
+ │  │  ├─ app.py // Flask\
+ │  │  ├─ requirements.txt\
+ │  ├─ lua   # Serveur LUA (Seulement Conteneur Docker) \
+ │  │  ├─ modules/\ contient les scripts js téléversés\ 
+ │  │  │  ├─ file.lua (file containing the Lua scripts)\ 
+ │  ├─ scripts/         Scripts externes (.py, .sh,)\
+ │  │  ├─ test.py\
+ │  │  ├─ test.sh\
+ │  ├─ server-api-compose.yml\
+ │  ├─ .env
  
  ##  Fonctionnalités
  

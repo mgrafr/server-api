@@ -7,6 +7,6 @@ services:
     volumes:
       - /opt/server-api/scripts:/app/modules  # Monte le dossier local dans /app/modules
     ports:
-      - "${PORT_WEB_LUA}:5104"  # Expose le port 5004 du conteneur sur le port 5004 de l'hôte
+      - "${PORT_WEB_LUA}:5014"  # Expose le port 5014 du conteneur sur le port 5014 de l'hôte
     #command: lua main.lua            # Commande par défaut (peut être changée)
     

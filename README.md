@@ -8,34 +8,39 @@ This Node.js server allows you to:
 ## Project Structure
 
 project\
- ├─ server-api *fastify*/          # Code Fastify\
- │   ├─ index.js\
- │   ├─ package.json\
- ├─ python-service/  # API Python (container docker) \
- │   ├─ app.py\
- │   ├─ requirements.txt\
- ├─ lua   # Serveur LUA (Only Container Docker) \
- │   ├─ file.lua (file containing the Lua script)\
- ├─ scripts     External scripts (.py, .sh, .lua)\
- │   ├─ test.py\
- │   ├─ test.sh\
- │   ├─ main.lua\
- ├─ server-api-compose.yml
- 
+├─ server-api *fastify* //# Code Fastify\
+│  ├─ index.js\
+│  ├─ package.json\
+│  ├─ js   # API docker (Docker container) \
+│  │  ├─ server.js\
+│  │  ├─ modules/ contains the uploaded js scripts\
+│  │  │  ├─ test.js\
+│  │  ├─ node_modules/ //for the imported modules\
+│  ├─ python-service/  # API Python (container docker)\
+│  │  ├─ gunicorn  # web server security\   
+│  │  ├─ app.py # Flask\
+│  │  ├─ requirements.txt\
+│  ├─ lua   # Serveur LUA  \
+│  │  ├─ app.lua # LUA server docker\
+│  │  ├─ modules/  containing the Lua scripts\
+│  │  │  ├─ file.lua \
+│  ├─ scripts/  External scripts (.py, .sh, .lua)\
+│  │  ├─ test.py\
+│  │  ├─ test.sh\
+│  ├─ server-api-compose.yml\
+│  ├─ .env
 
 ## Features
  
-- [ ] http://<ip>:3004/backup_bd // to back up databases\
-- [ ] curl.exe -F file=@C:<PATH>\<FILE> http://<IP de GLADYS>:3004//upload_script/<FILE>\
-      // To upload a file (.py & .sh file for execution)\
-   [ ] curl.exe -F file=@C:<PATH>\<FILE> http://<IP de GLADYS>:3004//upload_bd/<FILE>\
-      // To upload a backup (backup db for restoration )\   
-      ![Screenshot.](/assets/upload.webp)
-- [ ] http://<ip>:3004/restore_bd // to restore databases\
-- [ ] http://<ip>:3004/script/<SCRIPT_NAME ARG1 ARG2...> // to run a script\
+- [ ] http://**IP SERVER**:3004/backup_bd // to back up databases\
+- [ ] http://**IP SERVER**:3004/upload // uploading db, py, sh, lua files, ...\
+- [ ] http://**IP SERVER**:3004/restore_bd // to restore databases\
+- [ ] http://**IP SERVER**:3004/script/\<SCRIPT_NAME ARG1 ARG2...\> // to run a script\
       // If an argument is composed of several words, it must be surrounded by quotation marks\
       // so that The shell considers it as a single argument.\
- - [ ] http://<ip>:3004/add_mod_py<MODULE PYTHON NAME> // to add a module to requirements.txt\
+ - [ ] http://**IP SERVER**:3004/add_mod_py/\<MODULE PYTHON NAME\> // to add a module to requirements.txt\
+      // note: if the installation is done under Docker\
+ - [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/<COMMAND\> // to stop, start, restart containers\
       // note: if the installation is done under Docker
 
 ## Installation & execution
@@ -63,6 +68,11 @@ project\
   - *cd /opt/server-api*
   - *wget "https:\/\/github.com/mgrafr/server-api/blob/dev/server-api-compose.yml"*
   - *docker compose -f server-api-compose up-build -d*
+
+**environment variables**\
+   Contents of the .env file
+ - *CT_LUA=mgrafr/docker-lua // or ghcr.io/mgrafr/docker-lua* 
+ - *PORT_SERVER-API=3004*
   
 # Using Gladys assistant
 
@@ -77,33 +87,39 @@ Ce serveur node js permet:\
 ## Structure du projet
 
 project\
- ├─ server-api *fastify*          # Code Fastify\
- │   ├─ server.js\
- │   ├─ package.json\
- ├─ python-service   # API Python (Conteneur Docker) \
- │   ├─ app.py\
- │   ├─ requirements.txt\
- ├─ lua   # Serveur LUA (Seulement Conteneur Docker) \
- │   ├─ file.lua    (fichier contenant le script lua)\
- ├─ scripts         Scripts externes (.py, .sh, .lua)\
- │   ├─ test.py\
- │   ├─ test.sh\
- │   ├─ main.lua\
- ├─ server-api-compose.yml
+ ├─ server-api *fastify*    # Code Fastify\
+ │  ├─ index.js\
+ │  ├─ package.json\
+ │  ├─ js   # API docker (Conteneur Docker) \
+ │  │  ├─ server.js\
+ │  │  ├─ modules/ contient les scripts js téléversés\
+ │  │  │  ├─ test.js\
+ │  │  ├─ node_modules/ pour les modules importés\
+ │  ├─ python-service   # API Python (Conteneur Docker) \
+ │  │  ├─ gunicorn //  sécurisation serveur web\
+ │  │  ├─ app.py // Flask\
+ │  │  ├─ requirements.txt\
+ │  ├─ lua   Serveur LUA Seulement Conteneur Docker\
+ │  │  ├─ modules/ contains the uploaded js scripts\
+ │  │  │  ├─ file.lua \
+ │  ├─ scripts/         Scripts externes (.py, .sh,)\
+ │  │  ├─ test.py\
+ │  │  ├─ test.sh\
+ │  ├─ server-api-compose.yml\
+ │  ├─ .env
  
  ##  Fonctionnalités
  
- - [ ] http://<ip>:3004/backup_bd // pour sauvegarder les bases de données\
- - [ ] curl.exe -F file=@C:<PATH>\<FILE> http://<IP de GLADYS>:3004//upload_script/<FILE>\
-     // Pour téléverser un fichier (fichier.py & sh pour exécution)
- - [ ] curl.exe -F file=@C:<PATH>\<FILE> http://<IP de GLADYS>:3004//upload_script/<FILE>\
-      // Pour téléverser une sauvegarde (sauvegarde de BD pour restauration)\
- - [ ] http://<ip>:3004/restore_bd // pour restaurer les bases de données\
- - [ ] http://<ip>:3004/script/<NOM_SCRIPT ARG1 ARG2...> // pour exécuter un script\
+ - [ ] http://**IP SERVEUR**:3004/backup_bd // pour sauvegarder les bases de données\
+ - [ ] http://**IP SERVER**:3004/upload // téléversement de fichiers db,py,sh,lua, ...\
+ - [ ] http://**IP SERVEUR**:3004/restore_bd // pour restaurer les bases de données\
+ - [ ] http://**IP SERVEUR**:3004/script/<NOM_SCRIPT ARG1 ARG2...\> // pour exécuter un script\
        // si un argument est composé de plusieurs mots il faut l’entourer de guillemets pour que\
        // le shell le considère comme un seul argument.\
-  - [ ] http://<ip>:3004/add_mod_py<NOM DU MODULE PYTHON> // pour ajouter un module à requirements.txt\
-       // note : si l'installation est effectuée sous Docker
+  - [ ] http://**IP SERVEUR**:3004/add_mod_py/\<NOM DU MODULE PYTHON\> // pour ajouter un module à requirements.txt\
+       // note : si l'installation est effectuée sous Docker\
+  - [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/\<COMMAND\> // pour stop, start, restart conteneurs\
+       // note : si l'installation est effectuée sous Docker\
   
 ## Installation & exécution
  **importannt:l’installation doit être faite sur le serveur hebergeant Gladys assitant** \
@@ -130,6 +146,11 @@ project\
 - *cd /opt/server-api*
 - *wget https:\/\/github.com/mgrafr/server-api/blob/dev/server-api-compose.yml*
 - *docker compose -f server-api-compose up-build -d*
+
+ **variables d’environnement**\
+ Contenu du fichier .env
+ - *CT_LUA=mgrafr/docker-lua // ou  ghcr.io/mgrafr/docker-lua* 
+ - *PORT_SERVER-API=3004*
   
  # Utilisation avec Gladys assistant
  

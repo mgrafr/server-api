@@ -3,6 +3,7 @@
 from flask import Flask, request, jsonify
 import subprocess
 import os
+PORT = 5004
 from flask_cors import CORS
 
 class Config:
@@ -30,8 +31,8 @@ def run_script():
     if not script_file:
         return jsonify({"error": "Missing script file"}), 400
 
-    script_path = os.path.join("/opt","server-api","scripts", script_file)
-    print(script_path)
+    script_path = os.path.join("/opt","server-api","scripts", script_file,)
+    print(arguments)
     if not os.path.exists(script_path):
         return jsonify({"error": "Script not found"}), 404
 
@@ -40,7 +41,7 @@ def run_script():
     if ext == 'py':
         cmd = ['python3', script_path, arguments]
     elif ext == 'sh':
-        cmd = ['sh', script_path]
+        cmd = ['/bin/sh', script_path, arguments]
     else:
         return jsonify({"error": "Unsupported extension"}), 400
 
@@ -56,4 +57,4 @@ def run_script():
         return jsonify({"error": "Script timed out"}), 500
 
 if __name__ == '__main__':
-   app.run(host='0.0.0.0', port=5004, debug=False, use_reloader=False)
+   app.run(host='0.0.0.0', port=PORT, debug=False, use_reloader=False)

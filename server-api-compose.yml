@@ -1,9 +1,10 @@
 services:
   api:
     image: ghcr.io/mgrafr/server-api:1.0.2
-#   image: mgrafr/server-api:v8
+# container_name: python-service  image: mgrafr/server-api:v8
+    container_name: server-api
     ports:
-      - "${PORT_WEB_SERVER_API}:3004"
+      - "${PORT_WEB_SERVER_API:-3004}:3004"
     environment:
       - NODE_ENV=production
       - USER=root

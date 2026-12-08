@@ -1,4 +1,3 @@
-require('dotenv').config();
 const http = require('http'); 
 const Fastify = require('fastify');
 const fastify = Fastify({ logger: true });
@@ -10,12 +9,14 @@ const fastifyMultipart = require('@fastify/multipart')
 const pump = require('pump')
 //const { fileURLToPath } = require('url');
 const HOST="0.0.0.0";
-const PORT= process.env.PORT_SERVER_API || 3004;
+const PORT= 3004;
 const traps = require('@dnlup/fastify-traps')
 const fs = require('fs')
 const fsPromises = require('fs').promises;
 const axios = require('axios');
 const { spawn } = require('child_process');
+// const vm = require('vm');
+const list_name = ['server-api', 'python-service', 'lua','js']; 
 
 // Register multipart plugin for file uploads
 fastify.register(require('@fastify/multipart'));
@@ -30,29 +31,149 @@ fastify.register(fastifyStatic, {
   prefix: '/opt/server-api/backups/', // Optionnel : préfixe pour vos URL (ex: /public/mon-fichier.pdf)
 });
 
-// Fonction utilitaire pour redémarrer le conteneur via le socket Docker (sans dépendance externe)
-function restartContainer(containerName) {
+function postContainer(containerName,sours) {
+  switch (sours) {
+      case "start":
+        fonct = "start";
+      break;
+      case "restart":
+        fonct = "restart?t=10";
+      break;
+      case "stop":
+        fonct = "stop?t=10";
+      break;
+      default:
+        reject(new Error(`Action non supportée : ${sours}`));
+    }
+    console.log("fonc="+fonct);
   return new Promise((resolve, reject) => {
     const req = http.request({
       socketPath: '/var/run/docker.sock',
-      path: `/containers/${containerName}/restart?t=10`,
+      path: `/containers/${containerName}/${fonct}`,
       method: 'POST'
     }, (res) => {
       // Docker renvoie un statut 204 (No Content) quand le redémarrage a réussi
       if (res.statusCode === 204) {
-        resolve(`Conteneur ${containerName} redémarré avec succès.`);
-      } else {
+        resolve(`Conteneur ${containerName} ${fonct} avec succès.`);
+      } else if (res.statusCode === 404) {
+        resolve(`Aucun conteneur de ce nom : ${containerName} .`);
+      } else if (res.statusCode === 304) {
+        resolve(`Conteneur ${containerName} déjà ${fonct}.`);
+      }
+       else {
         reject(new Error(`Erreur Docker API : statut ${res.statusCode}`));
       }
     });
 
     req.on('error', (err) => reject(err));
     req.end();
+    
+  });
+}
+
+function createInstContainer(containerId,script_cmd) {
+console.log("containerId="+containerId+" script_cmd="+script_cmd);
+    return new Promise((resolve, reject) => {
+    let data = '';
+       const payload = JSON.stringify({ //Cmd, AttachStdout, AttachStderr, and Tty belong in the JSON body.
+      AttachStdout: true,
+      AttachStderr: true,
+      Tty: false, //Tty : false sauf si vous avez d un terminal. Avec Tty : true, Docker renvoie un flux terminal brut et stdout/stderr sont combinés.
+      Cmd: ["node", script_cmd]
+    });
+    // http.request() options should contain HTTP transport settings such as socketPath, path, method, and headers.
+    const req = http.request(
+      {
+        socketPath: "/var/run/docker.sock",
+        path: `/containers/${containerId}/exec`,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(payload)
+        }
+      },  (res) => {
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => {body += chunk;});
+        res.on("end", () => {
+          if (res.statusCode < 200 || res.statusCode >= 300) {
+            return reject(
+              new Error(`Docker create exec failed: ${res.statusCode} ${body}`)
+            );
+          }
+          let result;
+          try {
+            result = JSON.parse(body);
+          } catch {
+            return reject(new Error(`Invalid Docker response: ${body}`));
+          }
+console.log("result.Id="+result.Id);
+          startExec(result.Id)
+            .then(resolve)
+            .catch(reject);
+        });
+      }
+    );
+// req.write(...) et req.end() sont nécessaires ; sinon, la requête pourrait ne jamais être envoyée.
+    req.on("error", reject);
+    req.write(payload);
+    req.end();
+  });
+}
+ function startExec(execId) {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      {
+        socketPath: "/var/run/docker.sock",
+        path: `/exec/${execId}/start`,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      },
+      (res) => {
+        let output = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => {output += chunk;});
+        res.on("end", () => {
+          if (res.statusCode < 200 || res.statusCode >= 300) {
+            return reject(
+              new Error(`Docker start exec failed: ${res.statusCode} ${output}`)
+            );
+          }
+          resolve(output);
+        });
+      }
+    );
+    req.on("error", reject);
+    req.write(
+      JSON.stringify({
+        Detach: false,
+        Tty: false
+      })
+    );
+    req.end();
   });
 }
 
 
-
+fastify.get('/ct/:ctName/:ctCommand', async (request, reply) => {
+    const {ctName ,ctCommand} = request.params;
+    const list_command = ['start', 'restart', 'stop']; 
+    
+  if (!list_name.includes(ctName)) {
+    return reply.code(400).send({ erreur: 'Nom de conteneur invalide.' });
+  }
+  if (!list_command.includes(ctCommand)) {
+      return reply.code(400).send({ erreur: 'Commande invalide.' });
+  }
+   const ctPost = await postContainer(ctName,ctCommand);
+ return {
+      succes: true,
+      message: ` "${ctName}" : "${ctCommand}" `,
+      docker:ctPost
+    };
+});
 
 
 
@@ -77,6 +198,9 @@ switch (ext) {
       case ".lua":
        var repertoire = 'lua/modules';
         break;  
+      case ".js":
+       var repertoire = 'js/modules';
+        break;    
       default:
         var repertoire = 'scripts';
     }
@@ -140,7 +264,7 @@ fastify.get('/add_mod_py/:texte', async (request, reply) => {
     await fsPromises.appendFile(uploadMod, `${prefix}${moduleName}\n`, 'utf8');
 
     // Redémarrage du conteneur via le socket Docker
-    const restartStatus = await restartContainer('python-service');
+    const restartStatus = await postContainer('python-service','restart');
 
     return {
       succes: true,
@@ -228,16 +352,30 @@ fastify.get('/restore_bd', async (request, reply) => {
 fastify.get('/script/:file', async (request, reply) => {
   try {
     const { file } = request.params;
-    const ar = file.split(' ');
-     /*if (!file || typeof file !== 'string') {
+     const ar = file.split(' ');
+     if (!file || typeof file !== 'string') {
             reply.code(400);
             return { error: 'Paramètre "file" requis' };
-        }*/
+        }
     const ext = path.extname(ar[0]);console.log("ext="+ext);
     switch (ext) {
-      case ".js":
-        const resp = await (node, { file } );
-        return resp.data;
+      case ".js": console.log("file="+file) ;
+       //const scriptPath = path.resolve('/opt/server-api/scripts/test.js');
+      // Chemin vers le script à lire
+const scriptPath = path.join('/opt/server-api/js/modules/',  file );
+const containerId = 'js'; 
+const rep =  await createInstContainer(containerId,scriptPath) 
+.then((output) => {
+    console.log(output);
+  })
+  .catch(console.error);
+  return {
+      succes: true,
+      message: `Ajout script ${scriptPath} à CMD.`,
+      docker: rep
+    };
+    
+
         break;
       case ".py":  
       case ".sh":

@@ -9,26 +9,26 @@ This Node.js server allows you to:
 
 project\
 ├─ server-api *fastify* //# Code Fastify\
-│   ├─ index.js\
-│   ├─ package.json\
-├─ js   # API docker (Docker container) \
-│   ├─ server.js\
-│   ├─ modules\ contains the uploaded js scripts
-│   │   ├─ test.js\
-│   ├─ node_modules\ for the imported modules
-├─ python-service/  # API Python (container docker)\
-│   ├─ gunicorn  # web server security\ │  
-│   ├─ app.py # Flask\
-│   ├─ requirements.txt\
-    ├─ lua   # Serveur LUA  \
-│   ├─ app.lua # LUA server docker\
-│   ├─ modules/\ contient les scripts js téléversés\
-│   │  ├─ file.lua (file containing the Lua scripts)\
-├─ scripts  External scripts (.py, .sh, .lua)\
-│   ├─ test.py\
-│   ├─ test.sh\
-├─ server-api-compose.yml\
-├─ .env
+│  ├─ index.js\
+│  ├─ package.json\
+│  ├─ js   # API docker (Docker container) \
+│  │  ├─ server.js\
+│  │  ├─ modules/ contains the uploaded js scripts\
+│  │  │  ├─ test.js\
+│  │  ├─ node_modules/ //for the imported modules\
+│  ├─ python-service/  # API Python (container docker)\
+│  │  ├─ gunicorn  # web server security\   
+│  │  ├─ app.py # Flask\
+│  │  ├─ requirements.txt\
+│  ├─ lua   # Serveur LUA  \
+│  │  ├─ app.lua # LUA server docker\
+│  │  ├─ modules/ contient les scripts js téléversés\
+│  │  │  ├─ file.lua (file containing the Lua scripts)\
+│  ├─ scripts/  External scripts (.py, .sh, .lua)\
+│  │  ├─ test.py\
+│  │  ├─ test.sh\
+│  ├─ server-api-compose.yml\
+│  ├─ .env
 
 ## Features
  
@@ -94,14 +94,14 @@ project\
  │  │  ├─ server.js\
  │  │  ├─ modules/ contient les scripts js téléversés\
  │  │  │  ├─ test.js\
- │  │  ├─ node_modules\ pour les modules importés\
+ │  │  ├─ node_modules/ pour les modules importés\
  │  ├─ python-service   # API Python (Conteneur Docker) \
  │  │  ├─ gunicorn //  sécurisation serveur web\
  │  │  ├─ app.py // Flask\
  │  │  ├─ requirements.txt\
- │  ├─ lua   # Serveur LUA (Seulement Conteneur Docker) \
- │  │  ├─ modules/\ contient les scripts js téléversés\ 
- │  │  │  ├─ file.lua (file containing the Lua scripts)\ 
+ │  ├─ lua   Serveur LUA Seulement Conteneur Docker\
+ │  ├─ modules/ contient les scripts js téléversés\ 
+ │  │  │  ├─ file.lua\ 
  │  ├─ scripts/         Scripts externes (.py, .sh,)\
  │  │  ├─ test.py\
  │  │  ├─ test.sh\

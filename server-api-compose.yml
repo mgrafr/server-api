@@ -45,13 +45,13 @@ services:
     ports:
       - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
   js:
-    image: mgrafr/docker-js:v1  # Image docker.io
-    # image: ghcr.io/mgrafr/docker-js:1.0.1
+#    image: mgrafr/docker-js:v1  # Image docker.io
+    image: ghcr.io/mgrafr/docker-js:1.0.1
     container_name: js
     volumes:
-      - /opt/server-api/js/modules:./modules  # Monte le dossier local dans modules
-      - /opt/server-api/js/node_modules:./node_modules  # Monte le dossier local dans node_modules
+      - /opt/server-api/js/modules:/app/modules  # Monte le dossier local dans modules
+      - /opt/server-api/js/node_modules:/app/node_modules  # Monte le dossier local dans node_modules
     ports:
-      - "${PORT_WEB_JS}:5024"   
+      - "${PORT_WEB_JS}:5024"
 volumes:
   python_packages:

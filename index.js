@@ -7,15 +7,14 @@ const fastifyStatic = require('@fastify/static');
 const fastifyMultipart = require('@fastify/multipart')
 // const { pipeline } = require('node:stream/promises')
 const pump = require('pump')
-//const { fileURLToPath } = require('url');
 const HOST="0.0.0.0";
 const PORT= 3004;
 const traps = require('@dnlup/fastify-traps')
 const fs = require('fs')
 const fsPromises = require('fs').promises;
+const { readFile, writeFile } = require('fs/promises');
 const axios = require('axios');
 const { spawn } = require('child_process');
-// const vm = require('vm');
 const list_name = ['server-api', 'python-service', 'lua','js']; 
 
 // Register multipart plugin for file uploads
@@ -30,6 +29,12 @@ fastify.register(fastifyStatic, {
   root: '/opt/server-api/backups',
   prefix: '/opt/server-api/backups/', // Optionnel : préfixe pour vos URL (ex: /public/mon-fichier.pdf)
 });
+
+function isURL(str) {
+     var urlRegex = '^(?!mailto:)(?:(?:http|https|ftp)://)(?:\\S+(?::\\S*)?@)?(?:(?:(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[0-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z\\u00a1-\\uffff0-9]+-?)*[a-z\\u00a1-\\uffff0-9]+)(?:\\.(?:[a-z\\u00a1-\\uffff0-9]+-?)*[a-z\\u00a1-\\uffff0-9]+)*(?:\\.(?:[a-z\\u00a1-\\uffff]{2,})))|localhost)(?::\\d{2,5})?(?:(/|\\?|#)[^\\s]*)?$';
+     var url = new RegExp(urlRegex, 'i');
+     return  url.test(str);
+}
 
 function postContainer(containerName,sours) {
   switch (sours) {
@@ -224,7 +229,6 @@ switch (ext) {
   }    
 })
 
-
 fastify.get('/upload', async (request, reply) => {
   reply.type('text/html').send(`
     <!DOCTYPE html>
@@ -243,6 +247,46 @@ fastify.get('/upload', async (request, reply) => {
     </html>
   `);
 });
+
+fastify.get('/add_mod_js', async (request, reply) => {
+  const url = request.query.url.trim();
+  const name = request.query.name?.trim();
+ if (!url || !isURL(url)) {
+     return reply.code(400).send({ erreur: 'URL invalide.' });
+  }
+ if (!name) { return reply.code(400).send({ erreur: 'nom absent.' }); }
+ // Chemin vers le répertoire js/node_modules*/
+  const uploadModjs = path.join(process.cwd(), 'js', 'node_modules', name)
+  console.log("url="+url+" uploadModjs="+uploadModjs);
+  try {
+    console.log(`Download ${url} ...`)
+    await exec(`mkdir -p ${uploadModjs} && git clone  ${url} ${uploadModjs} `);
+    console.log(`${url} added successfully!`)
+  } catch (error) {console.error(error);}
+  
+  async function lirecrireJson() {
+  const raw = await readFile(`${uploadModjs}/package.json`, 'utf8'); // 'utf8' pour obtenir une chaîne
+  let data = JSON.parse(raw);console.log(data);
+  console.log(data.name, data.version);
+  const raw1 = await readFile(`js/package.json`, 'utf8');
+  let mod = JSON.parse(raw1);
+  // Ajoute ou remplace la dépendance
+  let res = data.name;let res1 = data.version;
+  // Crée dependencies si elle n'existe pas
+  mod.dependencies ??= {};  
+  if (!mod.dependencies.lgtv) {
+  mod.dependencies[res] = `^${res1}`;
+}
+  await writeFile("js/package.json",JSON.stringify(mod, null, 2) + "\n","utf8"); 
+  }
+  lirecrireJson().catch(err => {
+  console.error('Erreur lecture JSON :', err);
+ });
+   return {
+      succes: true,
+      message: `Module "${url}" ajouté avec succès.`,
+      }
+ });
 
 fastify.get('/add_mod_py/:texte', async (request, reply) => {
   // Validation de sécurité : empêche l'injection de commandes ou de caractères invalides

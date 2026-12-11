@@ -51,7 +51,7 @@ local function handle_request(myserver, stream)
     stream:write_body_from_string(body)
     end
 
-local port = tonumber(os.getenv("PORT")) or 5104
+local port = tonumber(os.getenv("PORT")) or 5014
 print("Starting Lua server on port " .. port)
 
 local server = http_server.listen({

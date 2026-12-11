@@ -51,6 +51,7 @@ services:
     volumes:
       - /opt/server-api/js/modules:/app/modules  # Monte le dossier local dans modules
       - /opt/server-api/js/node_modules:/app/node_modules  # Monte le dossier local dans node_modules
+      - /opt/server-api/js/node-modules:/usr/local/lib/node_modules/npm/node_modules
     ports:
       - "${PORT_WEB_JS}:5024"
 volumes:

@@ -1,10 +1,11 @@
 services:
   js:
     image: ghcr.io/mgrafr/docker-js:1.0.1
+    #  image: mgrafr/docker-js:v1
     container_name: js
     volumes:
-      - ./modules:/opt/server-api/js/modules
-      - ./node-modules:/usr/local/lib/node_modules/npm/node_modules
+      - /opt/server-api/js/modules:/app/modules
+      - /usr/local/lib/node_modules/npm/node_modules:/app/node_modules
     ports:
       - 5024:5024
     environment:

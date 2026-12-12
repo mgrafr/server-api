@@ -10,4 +10,4 @@ services:
       - 5024:5024
     environment:
       NODE_ENV: ${ENV}
-  
+

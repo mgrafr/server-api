@@ -1,7 +1,7 @@
 services:
   api:
-    image: ghcr.io/mgrafr/server-api:1.0.2
-# container_name: python-service  image: mgrafr/server-api:v8
+    image: ghcr.io/mgrafr/server-api:1.0.3
+# container_name: python-service  image: mgrafr/server-api:v9
     container_name: server-api
     ports:
       - "${PORT_WEB_SERVER_API:-3004}:3004"
@@ -10,7 +10,7 @@ services:
       - USER=root
     volumes:
       - /opt/server-api/js/modules:/opt/server-api/js/modules
-      - /opt/server-api/js/node_modules:/opt/server-api/js/node_modules
+      - /opt/server-api/js/node_modules:/fastify/js/node_modules
       - /opt/server-api/lua/modules:/opt/server-api/lua/modules
       - /opt/server-api/scripts:/opt/server-api/scripts
       - /var/run/docker.sock:/var/run/docker.sock
@@ -51,7 +51,7 @@ services:
     volumes:
       - /opt/server-api/js/modules:/app/modules  # Monte le dossier local dans modules
       - /opt/server-api/js/node_modules:/app/node_modules  # Monte le dossier local dans node_modules
-      - /opt/server-api/js/node-modules:/usr/local/lib/node_modules/npm/node_modules
+      #- /opt/server-api/js/node-modules:/usr/local/lib/node_modules/npm/node_modules
     ports:
       - "${PORT_WEB_JS}:5024"
 volumes:

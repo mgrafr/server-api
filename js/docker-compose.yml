@@ -7,7 +7,7 @@ services:
       - /opt/server-api/js/modules:/app/modules
       - /usr/local/lib/node_modules/npm/node_modules:/app/node_modules
     ports:
-      - 5024:5024
+      - "${PORT_WEB_JS}:5024"
     environment:
       NODE_ENV: ${ENV}
 

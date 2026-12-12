@@ -9,14 +9,10 @@ services:
       - NODE_ENV=production
       - USER=root
     volumes:
-      - /opt/server-api/js/modules:/opt/server-api/js/modules
-      - /opt/server-api/js/node_modules:/fastify/js/node_modules
-      - /opt/server-api/lua/modules:/opt/server-api/lua/modules
-      - /opt/server-api/scripts:/opt/server-api/scripts
+      - /opt/server-api:/fastify
       - /var/run/docker.sock:/var/run/docker.sock
-      - /opt/server-api/backups:/opt/server-api/backups
-      - /opt/server-api/python-service/requirements.txt:/fastify/python-service/requirements.txt
-      - /var/lib/gladysassistant:/var/lib/gladysassistant
+      #- /opt/server-api/python-service/requirements.txt:/fastify/python-service/requirements.txt
+      #- /var/lib/gladysassistant:/var/lib/gladysassistant
     restart: unless-stopped
 
   python-service:

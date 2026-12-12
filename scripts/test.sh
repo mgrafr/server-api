@@ -1,3 +1,3 @@
-#!/usr/bin/env python3
+#!/usr/bin/bash
 
 echo "BASH, Hello depuis Python API !"

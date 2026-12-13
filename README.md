@@ -160,3 +160,4 @@ project\
    https://server-api-nodejs.readthedocs.io/fr/latest/
  # Utilisation avec Gladys assistant
  
+<img width="865" height="508" alt="image" src="https://github.com/user-attachments/assets/9f49c552-1a4c-4bfd-8bb5-5da8610cab3c" />

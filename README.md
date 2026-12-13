@@ -161,3 +161,7 @@ project\
  # Utilisation avec Gladys assistant
  
 <img width="865" height="508" alt="image" src="https://github.com/user-attachments/assets/9f49c552-1a4c-4bfd-8bb5-5da8610cab3c" />
+
+
+<img width="781" height="161" alt="image" src="https://github.com/user-attachments/assets/f0b06452-8eec-40a0-a0a9-0939e509e61e" />
+

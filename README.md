@@ -159,9 +159,24 @@ project\
    *Doumentation*
    https://server-api-nodejs.readthedocs.io/fr/latest/
  # Utilisation avec Gladys assistant
- 
-<img width="865" height="508" alt="image" src="https://github.com/user-attachments/assets/9f49c552-1a4c-4bfd-8bb5-5da8610cab3c" />
 
+ **exemples**
 
-<img width="781" height="161" alt="image" src="https://github.com/user-attachments/assets/f0b06452-8eec-40a0-a0a9-0939e509e61e" />
+ -envoi d'une notification Pushover:
+
+  **créer un script bash:**
+
+   <img width="473" height="302" alt="image" src="https://github.com/user-attachments/assets/700f14ea-c687-43de-9aa9-d8054e21bead" />
+
+   **Uploader le script dans serveur-api à partir de votre navigateur::**
+
+   <img width="613" height="268" alt="image" src="https://github.com/user-attachments/assets/5da0eb88-30e3-49b1-a433-a25db302f1a5" />
+
+   **Faire une requete API HTTP**
+
+   **<img width="865" height="508" alt="image" src="https://github.com/user-attachments/assets/9f49c552-1a4c-4bfd-8bb5-5da8610cab3c" />**
+
+   **Accusé de reception du Push envoyé**
+  
+    <img width="781" height="161" alt="image" src="https://github.com/user-attachments/assets/f0b06452-8eec-40a0-a0a9-0939e509e61e" />
 

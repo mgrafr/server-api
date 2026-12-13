@@ -131,7 +131,7 @@ project\
 
 **avec git**\
  *cd /opt*\
- *git clone https://github.com/mgrafr/server-api.git* \
+ *git clone https://github.com/mgrafr/server-api.git server-api* \
  *cd server-api*\
  *node index.js // démarrage de server-api*
  

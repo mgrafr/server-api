@@ -1,0 +1,117 @@
+0. Infos pour bien débuter
+--------------------------
+*Cette application , une API qui permet de lancer des scripts sh, py, js & lua depuis Gladys Assistant*
+
+
+0.1	Prérequis, installation : différents choix
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+0.1.1 installation indépendante de Gladys
+=========================================
+télécharger les images docker selon votre besoin:
+ 
+
+-	image du serveur, obligatoire : :darkblue:`docker pull ghcr.io/mgrafr/server-api:1.0.3`
+-  image du conteneur Python (application sh & py) :  :darkblue:`docker pull ghcr.io/mgrafr/python-service:1.0.4`
+-  image du conteneur LUA 'scripts lua uniquement : :darkblue:`docker pull ghcr.io/mgrafr/docker-lua:1.0.1`
+-  image du conteneur node js : :adrkblue:`en cours  `
+
+Exemple pour server-api, avec la console en root:
+
+.. code-block::
+
+   docker pull docker pull ghcr.io/mgrafr/server-api:1.0.3
+
+
+|image10|
+
+.. admonition:: Installation et Docker compose
+
+   - aller dans le répertoire /opt 
+
+   - télécharger le référentiel  :adrkblue:`server-api`
+
+   .. code-block:: 
+
+     cd /opt
+     git clone https://github.com/mgrafr/server-api.git server-api
+   
+   - Suivant vos besoins python, bash, lua ou javascript, supprimer les services qui seront inutilisés; chaque service est un conteneur.
+   
+   .. note:: 
+
+      Python utilise aussi un conteneur nommé python_packages; en supprimant le service python-service, supprimer aussi ce conteneur 
+   
+   .. code-block:: 
+
+      services:
+        api:
+          image: ghcr.io/mgrafr/server-api:1.0.3
+      # container_name: python-service  image: mgrafr/server-api:v9
+          container_name: server-api
+          ports:
+            - " ${PORT_WEB_SERVER_API:-3004}:3004"
+          environment:
+            - NODE_ENV=production
+            - USER=root
+          volumes:
+            - /opt/server-api:/fastify
+            - /var/run/docker.sock:/var/run/docker.sock
+            - /var/lib/gladysassistant:/var/lib/gladysassistant
+          restart: unless-stopped
+
+        python-service:
+          image: mgrafr/python-service:v4
+      #   image: ghcr.io/mgrafr/python-service:1.0.4
+          container_name: python-service
+          ports:
+            - "${PORT_WEB_PY_SERVICE}:5004"
+          environment:
+            - NODE_ENV=production
+            - PYTHONUNBUFFERED=1
+          volumes:
+            - /opt/server-api/scripts:/opt/server-api/scripts
+            - /opt/server-api/python-service/requirements.txt:/app/requirements.txt
+            - python_packages:/opt/venv/lib/python3.12/site-packages # Garde les paquets en cache
+          command: >
+            sh -c "pip install --no-cache-dir --break-system-packages -r requirements.txt && \
+            gunicorn app:app --bind 0.0.0.0:5004"
+          restart: unless-stopped
+        lua:
+          image: mgrafr/docker-lua:v1  # Image avec Lua + Luarocks
+          # image: ghcr.io/mgrafr/docker-lua:1.0.1
+          container_name: docker-lua
+          volumes:
+            - /opt/server-api/lua/modules:/app/modules  # Monte le dossier local dans /app/modules
+          ports:
+            - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
+        js:
+          image: mgrafr/docker-js:v1  # Image docker.io
+          image: ghcr.io/mgrafr/docker-js:1.0.1
+          container_name: js
+          volumes:
+            - /opt/server-api/js/modules:/app/modules  # Monte le dossier local dans modules
+            - /opt/server-api/js/node_modules:/app/node_modules  # Monte le dossier local dans node_modules
+          ports:
+            - "${PORT_WEB_JS}:5024"
+      volumes:
+        python_packages:
+ 
+
+   
+   
+   
+   
+   
+   
+   
+   voir le § :ref:`dd`
+
+
+
+
+
+
+
+.. |image10| image:: ../img/image10.webp
+   :width: 600px

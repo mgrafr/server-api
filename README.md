@@ -50,7 +50,7 @@ project\
 
   **Using Git**\
   *cd /opt*\
-  *git clone https://github.com/mgrafr/server-api.git* \
+  *git clone https://github.com/mgrafr/server-api.git server-api* \
   *cd server-api*
   *node index.js*
 

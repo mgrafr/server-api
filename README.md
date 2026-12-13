@@ -157,6 +157,6 @@ project\
  - *PORT_SERVER-API=3004*
 
    *Doumentation*
-   https://server-api.readthedocs.io/fr/latest/
+   https://server-api_nodejs.readthedocs.io/fr/latest/
  # Utilisation avec Gladys assistant
  

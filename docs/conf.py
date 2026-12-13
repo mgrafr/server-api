@@ -11,7 +11,7 @@ import sphinx_rtd_theme
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'server-api_nodejs'
+project = 'server-api-nodejs'
 copyright = '2026, Gravier'
 author = 'Michel Gravier'
 release = '1.0.0'

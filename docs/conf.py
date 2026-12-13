@@ -11,10 +11,10 @@ import sphinx_rtd_theme
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'monitor-domotique'
+project = 'server-api nodejs'
 copyright = '2026, Gravier'
 author = 'Michel Gravier'
-release = '4.1.1'
+release = '1.0.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -31,10 +31,10 @@ html_theme_options = {'navigation_depth': 5,}
 html_static_path = ["_static"]
 # The name for this set of Sphinx documents.  If None, it defaults to
 # "<project> v<release> documentation".
-html_title = "Monitor"
+html_title = "Server api"
 
 # A shorter title for the navigation bar.  Default is the same as html_title.
-html_short_title = "Monitor"
+html_short_title = "server-api"
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = 'sphinx'
 # The name of an image file (relative to this directory) to place at the top

@@ -40,10 +40,29 @@ Exemple pour server-api, avec la console en root:
 
 0.1.1.2 installation depuis l'archive zip
 """""""""""""""""""""""""""""""""""""""""
+.. admonition:: téléchargement & extraxtion
+
+   - aller dans le répertoire /opt 
+
+   - télécharger le code
+
+   .. code-block:: 
+
+      cd /opt 
+      wget wget https://github.com/mgrafr/server-api/archive/refs/heads/main.zip
+      unzip main.zip
+      mv server-api-main server-api
+
+   |image12|
 
 0.1.1.3 Docker compose
 """"""""""""""""""""""
    - Suivant vos besoins python, bash, lua ou javascript, supprimer les services qui seront inutilisés; chaque service est un conteneur.
+
+    - python-service pour python
+    - lua pour LUA
+    - js pour javascript node
+    - python_packages (conteneur nommé)
    
    .. note:: 
 
@@ -104,14 +123,20 @@ Exemple pour server-api, avec la console en root:
       volumes:
         python_packages:
  
+   |image13|
+   
+0.1.1.4 Lancemznt du serveur d'api 
+"""""""""""""""""""""""""""""""""" 
+.. code-block::
 
+   (sudo)docker compose -f server-api-compose.yml up -d
    
+   |image14|   
    
-   
-   
-   
-   
-   
+   |image15| 
+
+
+
    voir le § :ref:`dd`
 
 
@@ -124,3 +149,11 @@ Exemple pour server-api, avec la console en root:
    :width: 600px
 .. |image11| image:: ../img/image11.webp
    :width: 600px
+.. |image12| image:: ../img/image12.webp
+   :width: 700px
+.. |image13| image:: ../img/image13.webp
+   :width: 700px
+.. |image14| image:: ../img/image14.webp
+   :width: 400px
+.. |image15| image:: ../img/image15.webp
+   :width: 400px

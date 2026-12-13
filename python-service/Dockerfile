@@ -5,7 +5,7 @@ curl wget
 WORKDIR /app
 RUN mkdir -p /app/scripts
 RUN chmod -R 775 /app/scripts
-COPY requirements.txt .
+COPY /opt/server-api/python-service/requirements.txt /app/requirements.txt
 COPY app.py .
 COPY .env .
 RUN python -m venv /opt/venv

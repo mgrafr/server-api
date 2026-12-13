@@ -155,6 +155,8 @@ project\
  Contenu du fichier .env
  - *CT_LUA=mgrafr/docker-lua // ou  ghcr.io/mgrafr/docker-lua* 
  - *PORT_SERVER-API=3004*
-  
+
+   *Doumentation*
+   https://server-api.readthedocs.io/fr/latest/
  # Utilisation avec Gladys assistant
  

@@ -8,13 +8,12 @@
 
 0.1.1 installation indépendante de Gladys
 =========================================
-télécharger les images docker selon votre besoin:
- 
+télécharger les images docker selon votre besoin: 
 
 -	image du serveur, obligatoire : :darkblue:`docker pull ghcr.io/mgrafr/server-api:1.0.3`
 -  image du conteneur Python (application sh & py) :  :darkblue:`docker pull ghcr.io/mgrafr/python-service:1.0.4`
 -  image du conteneur LUA 'scripts lua uniquement : :darkblue:`docker pull ghcr.io/mgrafr/docker-lua:1.0.1`
--  image du conteneur node js : :adrkblue:`en cours  `
+-  image du conteneur node js : :adrkblue:`docker pull ghcr.io/mgrafr/docker-js:1.0.1`
 
 Exemple pour server-api, avec la console en root:
 
@@ -22,20 +21,28 @@ Exemple pour server-api, avec la console en root:
 
    docker pull docker pull ghcr.io/mgrafr/server-api:1.0.3
 
-
 |image10|
 
-.. admonition:: Installation et Docker compose
+0.1.1.1 installation avec git
+"""""""""""""""""""""""""""""
+.. admonition:: Installation du référentiel
 
    - aller dans le répertoire /opt 
 
-   - télécharger le référentiel  :adrkblue:`server-api`
+   - cloner le référentiel  :adrkblue:`server-api`
 
    .. code-block:: 
 
      cd /opt
      git clone https://github.com/mgrafr/server-api.git server-api
-   
+
+   |image11|
+
+0.1.1.2 installation depuis l'archive zip
+"""""""""""""""""""""""""""""""""""""""""
+
+0.1.1.3 Docker compose
+""""""""""""""""""""""
    - Suivant vos besoins python, bash, lua ou javascript, supprimer les services qui seront inutilisés; chaque service est un conteneur.
    
    .. note:: 
@@ -114,4 +121,6 @@ Exemple pour server-api, avec la console en root:
 
 
 .. |image10| image:: ../img/image10.webp
+   :width: 600px
+.. |image11| image:: ../img/image11.webp
    :width: 600px

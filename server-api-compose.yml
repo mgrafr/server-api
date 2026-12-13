@@ -12,7 +12,7 @@ services:
       - /opt/server-api:/fastify
       - /var/run/docker.sock:/var/run/docker.sock
       #- /opt/server-api/python-service/requirements.txt:/fastify/python-service/requirements.txt
-      #- /var/lib/gladysassistant:/var/lib/gladysassistant
+      - /var/lib/gladysassistant:/var/lib/gladysassistant
     restart: unless-stopped
 
   python-service:
@@ -27,9 +27,9 @@ services:
     volumes:
       - /opt/server-api/scripts:/opt/server-api/scripts
       - /opt/server-api/python-service/requirements.txt:/app/requirements.txt
-      - python_packages:/usr/local/lib/python3.12/site-packages # Garde les paquets en cache
+      - python_packages:/opt/venv/lib/python3.12/site-packages # Garde les paquets en cache
     command: >
-      sh -c "pip install --no-cache-dir -r requirements.txt && \
+      sh -c "pip install --no-cache-dir --break-system-packages -r requirements.txt && \
       gunicorn app:app --bind 0.0.0.0:5004"
     restart: unless-stopped
   lua:

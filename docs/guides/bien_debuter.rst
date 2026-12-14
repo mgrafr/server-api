@@ -125,15 +125,29 @@ Exemple pour server-api, avec la console en root:
  
    |image13|
    
-0.1.1.4 Lancemznt du serveur d'api 
+0.1.1.4 Lancement du serveur d'api 
 """""""""""""""""""""""""""""""""" 
 .. code-block::
 
    (sudo)docker compose -f server-api-compose.yml up -d
    
-   |image14|   
+image14|   
    
-   |image15| 
+image15| 
+
+0.2 Requêtes en http
+^^^^^^^^^^^^^^^^^^^^
+Depuis un navigateur ou depuis Gladys Assistant:
+
+.. code-block::
+
+   http://<IP de SERVER-API>/<COMMANDE>/<ARGUMENTS1 ARGUMENT2 ...>
+
+0.2.1 Commandes
+===============
+.. code-block::
+
+   **/**   réponse : {"statut":"OK"}
 
 
 

@@ -179,8 +179,11 @@ réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FIC
 
    /backup_bd
 
-réponse : 
+réponse : |image17| 
 
+.. code-block::
+
+   /restore_bd
 
 
 voir le § :ref:`dd`
@@ -203,3 +206,7 @@ voir le § :ref:`dd`
    :width: 400px
 .. |image15| image:: ../img/image15.webp
    :width: 400px
+.. |image16| image:: ../img/image16.webp
+   :width: 500px
+.. |image17| image:: ../img/image17.webp
+   :width: 450px

@@ -131,9 +131,9 @@ Exemple pour server-api, avec la console en root:
 
    (sudo)docker compose -f server-api-compose.yml up -d
    
-image14|   
+|image14|   
    
-image15| 
+|image15| 
 
 0.2 Requêtes en http
 ^^^^^^^^^^^^^^^^^^^^
@@ -147,11 +147,25 @@ Depuis un navigateur ou depuis Gladys Assistant:
 ===============
 .. code-block::
 
-   **/**   réponse : {"statut":"OK"}
+   /  
+
+réponse : {"statut":"OK"}
+
+.. code-block::
+
+   /upload  //téléverser un fichier vers le serveur
+
+réponse : |image16| 
+
+.. code-block::
+
+   /backup 
+
+réponse : 
 
 
 
-   voir le § :ref:`dd`
+voir le § :ref:`dd`
 
 
 

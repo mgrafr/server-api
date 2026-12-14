@@ -27,6 +27,7 @@ project\
 │  ├─ scripts/  External scripts (.py, .sh, .lua)\
 │  │  ├─ test.py\
 │  │  ├─ test.sh\
+│  │  ├─ list_files_vol.sh  //display container named python_packages\
 │  ├─ server-api-compose.yml\
 │  ├─ .env
 
@@ -43,7 +44,8 @@ project\
  - [ ] http://**IP SERVER**:3004/add_mod_js/url=\<URL GIT REPOSITORY\>?name=<NAME> // to add a node module\
       // note: if the installation is done under Docker\
  - [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/<COMMAND\> // to stop, start, restart containers\
-      // note: if the installation is done under Docker
+      // note: if the installation is done under Docker\
+ - [ ] http://**IP SERVER**:3004/script/list_files_vol.sh // to display the CT *python_packages*
 
 ## Installation & execution
 **Important: The installation must be performed on the server hosting Gladys Assistant.**
@@ -85,7 +87,7 @@ Ce serveur node js permet:\
   - de sauvegarder les bases de données de GladysAssistant\
   - de restaurer les bases de données sauvegardées\
   - de télécharger des scripts exécutable depuis Gladys
-  - 
+
 ## Structure du projet
 
 project\
@@ -107,6 +109,7 @@ project\
  │  ├─ scripts/         Scripts externes (.py, .sh,)\
  │  │  ├─ test.py\
  │  │  ├─ test.sh\
+ │  │  ├─ list_files_vol.sh  //afficher conteneur nommé python_packages\
  │  ├─ server-api-compose.yml\
  │  ├─ .env
  
@@ -124,6 +127,7 @@ project\
       // note: if the installation is done under Docker\
   - [ ] http://**IP SERVER**:3004/ct/\<CONTAINER NAME\>/\<COMMAND\> // pour stop, start, restart conteneurs\
        // note : si l'installation est effectuée sous Docker\
+  - [ ] http://**IP SERVER**:3004/script/list_files_vol.sh // pour afficher le CT *python_packages*\
   
 ## Installation & exécution
  **importannt:l’installation doit être faite sur le serveur hebergeant Gladys assitant** \

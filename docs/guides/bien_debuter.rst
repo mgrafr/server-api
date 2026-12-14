@@ -137,7 +137,7 @@ Exemple pour server-api, avec la console en root:
 
 0.1.1.4 Chemin de la BD de Gladys
 """""""""""""""""""""""""""""""""
-Le chemin est choisi dans gladys-compose lors des son installation.
+Le chemin est choisi dans gladys-compose.yml lors des son installation.
 
 La sauvegarde de la base de données par server-api dépend donc de son emplacement; le fichier "save.sh" qui effectue la sauvegarde accepte 2 emplacements:
 - /var/lib/gladysassistant

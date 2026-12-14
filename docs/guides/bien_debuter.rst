@@ -135,6 +135,22 @@ Exemple pour server-api, avec la console en root:
    
 |image15| 
 
+0.1.1.4 Chemin de la BD de Gladys
+"""""""""""""""""""""""""""""""""
+Le chemin est choisi dans gladys-compose lors des son installation.
+
+La sauvegarde de la base de données par server-api dépend donc de son emplacement; le fichier "save.sh" qui effectue la sauvegarde accepte 2 emplacements:
+- /var/lib/gladysassistant
+- /var/gladysassistant
+
+.. important::
+
+   Si un autre chemin est choisi, FAIRE UN LIEN SYMBOLIQUE VERS /var/lib/gladysassistant ou /var/gladysassistant
+
+   .. code-block::
+
+      ln -s <REPERTOIRE DE GLADYSASSISTANT DIFFERENT> /var/lib/gladysassistant  // ou /var/gladysassistant
+
 0.2 Requêtes en http
 ^^^^^^^^^^^^^^^^^^^^
 Depuis un navigateur ou depuis Gladys Assistant:
@@ -155,11 +171,13 @@ réponse : {"statut":"OK"}
 
    /upload  //téléverser un fichier vers le serveur
 
-réponse : |image16| 
+|image16| 
+
+réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FICHIER>}
 
 .. code-block::
 
-   /backup 
+   /backup_bd
 
 réponse : 
 
@@ -167,7 +185,7 @@ réponse :
 
 voir le § :ref:`dd`
 
-
+{"message":"Fichier enregistré avec succès","filename":"list_files_vol.sh"}
 
 
 

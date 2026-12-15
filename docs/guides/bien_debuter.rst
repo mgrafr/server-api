@@ -6,8 +6,8 @@
 0.1	Prérequis, installation : différents choix
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-0.1.1 installation indépendante de Gladys
-=========================================
+0.1.1 installation docker indépendante de Gladys 
+================================================
 télécharger les images docker selon votre besoin: 
 
 -	image du serveur, obligatoire : :darkblue:`docker pull ghcr.io/mgrafr/server-api:1.0.3`
@@ -150,6 +150,23 @@ La sauvegarde de la base de données par server-api dépend donc de son emplacem
    .. code-block::
 
       ln -s <REPERTOIRE DE GLADYSASSISTANT DIFFERENT> /var/lib/gladysassistant  // ou /var/gladysassistant
+
+0.1.2 installation node indépendante de Gladys 
+==============================================
+.. note:: 
+
+   Seul le serveur API peut fonctionner directement avec nodejs; pour effectuer des requêtses vers les serveurs python, lua ou js il est impératif d'installer docker et de lancer ces différents conteneurs
+
+    Les requêtes /backup_bd et restore_bd fonctionnent et n'ont pas besoin des autres serveurs
+
+.. IMPORTANT::
+
+   pour un fonctionnement correct, indiquer à server-api que l'adresse des serveurs se trouve à l'ip 127.0.0.1
+
+   .. code-block::
+
+      echo 127.0.0.1   python-service  >>  /etc/hosts
+      echo 127.0.0.1   lua  >>  /etc/hosts 
 
 0.2 Requêtes en http
 ^^^^^^^^^^^^^^^^^^^^

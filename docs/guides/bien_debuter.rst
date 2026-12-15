@@ -205,6 +205,10 @@ réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FIC
 
 réponse : |image17| 
 
+.. note::
+
+   Pour une approche plus fiable, :darkblue:`.backup` la commande intégrée de SQLite  est utilisée. Cela garantit que la base de données reste dans un état cohérent lors de la création de la sauvegarde.
+
 .. code-block::
 
    /restore_bd
@@ -215,9 +219,11 @@ réponse : |image17|
 
    |image19| 
 
-   réponse : {"message":"Fichier enregistré avec succès","filename":"bd_20261215_102006.tar.gz"}
+   réponse : {"message":"Fichier enregistré avec succès","filename":"bd_<TIMESTAMP>.tar.gz"}
 
+   Le fichier est enregistré dans :darkblue:`/opt/server-api/uploads`
 
+   image20| 
 
 .. code-block::
 
@@ -255,3 +261,6 @@ voir le § :ref:`dd`
    :width: 500px
 .. |image19| image:: ../img/image19.webp
    :width: 650px
+.. |image20| image:: ../img/image20.webp
+   :width: 500px
+

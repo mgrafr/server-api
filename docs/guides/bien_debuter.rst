@@ -221,9 +221,11 @@ réponse : |image17|
 
    réponse : {"message":"Fichier enregistré avec succès","filename":"bd_<TIMESTAMP>.tar.gz"}
 
-   Le fichier est enregistré dans :darkblue:`/opt/server-api/uploads`
+   Le fichier est enregistré dans :darkblue:`/opt/server-api/uploads`; assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.
 
    |image20| 
+
+réponse : {"lien":"Bases de données récupérées"}
 
 .. code-block::
 

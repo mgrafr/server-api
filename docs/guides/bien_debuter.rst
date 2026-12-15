@@ -187,7 +187,7 @@ Depuis un navigateur ou depuis Gladys Assistant:
 ===============
 .. code-block::
 
-   /  
+   /   //vérifier le bon fonctionnement du serveur
 
 réponse : {"statut":"OK"}
 
@@ -201,7 +201,7 @@ réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FIC
 
 .. code-block::
 
-   /backup_bd
+   /backup_bd   //sauvegarde des bases de données de Gladys
 
 réponse : |image17| 
 
@@ -211,7 +211,7 @@ réponse : |image17|
 
 .. code-block::
 
-   /restore_bd
+   /restore_bd   //restauration des bases de données Gladys
 
 .. note::
 
@@ -223,15 +223,33 @@ réponse : |image17|
 
    Le fichier est enregistré dans :darkblue:`/opt/server-api/uploads`
 
-   image20| 
+   |image20| 
 
 .. code-block::
 
-   /script/list_files_vol.sh
+   /script/list_files_vol.sh  //afficher le content du conteneur "python_packages", modules python
 
 réponse :
 
   |image18| 
+
+.. code-block::
+
+   /script/<SCRIPT PY? SH? LUA OU JS><ARG1 ARD2 ...  //exécution d'un script
+
+réponse :
+
+.. code-block::
+
+   /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
+
+.. code-block::
+
+   /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>   //ajout d'un module JS
+
+.. code-block::
+
+   /ct/<NOM CONTENEUR>/<COMMANDE>   //'start', 'restart', 'stop' d'un conteneur
 
 voir le § :ref:`dd`
 

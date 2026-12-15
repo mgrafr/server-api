@@ -168,6 +168,13 @@ La sauvegarde de la base de données par server-api dépend donc de son emplacem
       echo 127.0.0.1   python-service  >>  /etc/hosts
       echo 127.0.0.1   lua  >>  /etc/hosts 
 
+0.1.2.1 Lancement du serveur d'api 
+"""""""""""""""""""""""""""""""""" 
+.. code-block::
+
+   cd /opt/server-api
+   (sudo)node index.js
+
 0.2 Requêtes en http
 ^^^^^^^^^^^^^^^^^^^^
 Depuis un navigateur ou depuis Gladys Assistant:
@@ -202,10 +209,17 @@ réponse : |image17|
 
    /restore_bd
 
+réponse :
+
+.. code-block::
+
+   /script/list_files_vol.sh
+
+réponse :
 
 voir le § :ref:`dd`
 
-{"message":"Fichier enregistré avec succès","filename":"list_files_vol.sh"}
+
 
 
 

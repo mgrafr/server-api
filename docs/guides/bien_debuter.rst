@@ -209,7 +209,15 @@ réponse : |image17|
 
    /restore_bd
 
-réponse :
+.. note::
+
+   faire un /upload pour télécharger la sauvegarde
+
+   |image19| 
+
+   réponse : {"message":"Fichier enregistré avec succès","filename":"bd_20261215_102006.tar.gz"}
+
+
 
 .. code-block::
 
@@ -245,3 +253,5 @@ voir le § :ref:`dd`
    :width: 450px
 .. |image18| image:: ../img/image18.webp
    :width: 500px
+.. |image19| image:: ../img/image19.webp
+   :width: 650px

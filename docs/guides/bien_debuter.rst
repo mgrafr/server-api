@@ -36,7 +36,7 @@ Exemple pour server-api, avec la console en root:
      cd /opt
      git clone https://github.com/mgrafr/server-api.git server-api
 
-   |image11|
+  |image11| 
 
 0.1.1.2 installation depuis l'archive zip
 """""""""""""""""""""""""""""""""""""""""
@@ -217,6 +217,8 @@ réponse :
 
 réponse :
 
+  |image18| 
+
 voir le § :ref:`dd`
 
 
@@ -241,3 +243,5 @@ voir le § :ref:`dd`
    :width: 500px
 .. |image17| image:: ../img/image17.webp
    :width: 450px
+.. |image18| image:: ../img/image18.webp
+   :width: 500px

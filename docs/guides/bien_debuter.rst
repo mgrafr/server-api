@@ -245,6 +245,11 @@ réponse :
 
    /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
 
+réponses : - {"info":"Le module <NOM MODULE> est déjà présent dans le fichier."}
+           -  {"info":"`Module <NOM MODULE> ajouté avec succès."}
+
+ |image21| 
+
 .. code-block::
 
    /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>   //ajout d'un module JS
@@ -252,6 +257,26 @@ réponse :
 .. code-block::
 
    /ct/<NOM CONTENEUR>/<COMMANDE>   //'start', 'restart', 'stop' d'un conteneur
+
+1.Requêtes depuis Gladys Assistant
+----------------------------------
+1.1	Exécution d'un script bash
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exemple pour une notification Pushover:
+
+|image22|
+
+1.1.1 Téléversement du script bash
+==================================
+
+1.1.2 Exécution du script
+=========================
+
+1.1.3 Résultat
+==============
+réception de la notification:
+
+|image23|
 
 voir le § :ref:`dd`
 
@@ -283,4 +308,9 @@ voir le § :ref:`dd`
    :width: 650px
 .. |image20| image:: ../img/image20.webp
    :width: 500px
-
+.. |image21| image:: ../img/image21.webp
+   :width: 400px
+.. |image22| image:: ../img/image22.webp
+   :width: 600px
+.. |image23| image:: ../img/image23.webp
+   :width: 500px

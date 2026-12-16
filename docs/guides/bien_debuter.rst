@@ -262,23 +262,35 @@ réponses : - {"info":"Le module <NOM MODULE> est déjà présent dans le fichie
 ----------------------------------
 1.1	Exécution d'un script bash
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Exemple pour une notification Pushover:
-
 |image22|
 
 1.1.1 Téléversement du script bash
 ==================================
-- 
-|image24|
-
-|image25|
-
-|image26|
-
-|image27|
 
 1.1.2 Exécution du script
 =========================
+
+Exemple pour une notification Pushover:
+
+**Créer une scène**
+
+- *Choisir un déclencheur*
+
+   |image24|
+
+- *Indiquer la requête HTTP à effectuer*
+
+   |image25|
+
+- *Réponse du serveur* : la notification a été envoyée
+
+   |image26|
+
+.. IMPORTANT::
+
+   La requête fonctionne mais elle ne peut être enregistrée dans l'état; pour éviter cette erreur [0][0].url" must be a valid uri. il faut remplacer les espaces dans l'url par %20 'ceque font les navigateurs et ce que fait cetainement lors de l'essai Gladys)
+
+   |image27|
 
 1.1.3 Résultat
 ==============
@@ -286,8 +298,22 @@ réception de la notification:
 
 |image23|
 
-voir le § :ref:`dd`
+----------------------------------
+1.2	Sauvegarde des Bases de données
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. note::
 
+   pour récupérer la sauvegarde sur "téléchargements" d'un ordinateur, Gladys  ne peut être utilisé, seule la requête depuis un navigateur est possible
+
+   voir ce § :ref:`0.2.1 Commandes`
+
+Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
+
+1.2	Restauration des Bases de données
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. note::
+
+   Comme pour les sauvegardes les restauration ne peuvent être téléversées que depuis un navigateur si elle ont été téléchargée
 
 
 

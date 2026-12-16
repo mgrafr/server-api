@@ -1,3 +1,4 @@
+//
 const http = require('http'); 
 const Fastify = require('fastify');
 const fastify = Fastify({ logger: true });
@@ -198,6 +199,7 @@ fastify.post('/upload_file', async function (req, reply) {
 switch (ext) {
       case ".db":
       case ".duckdb":
+      case ".gz":
         var repertoire = 'uploads';
         break;
       case ".lua":
@@ -211,7 +213,7 @@ switch (ext) {
     }
 
    const uploadPath = path.join(process.cwd(), repertoire, data.filename)
-   const writeStream = fs.createWriteStream(uploadPath, { 
+      const writeStream = fs.createWriteStream(uploadPath, { 
     mode: 0o775, // Octal notation for permissions
     flags: 'w'   // 'w' means write (overwrite if exists) 
    })
@@ -343,7 +345,7 @@ fastify.get('/backup_bd', async (request, reply) => {
         }
        
       let nomFichier = fs.readFileSync('/opt/server-api/backups/sauvegarde.txt','utf8');
-      nomFichier =nomFichier.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '').replace(/[\u00A0\u202F\u2007]/g, ' ').trim()
+      nomFichier=nomFichier.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '').replace(/[\u00A0\u202F\u2007]/g, ' ').trim()
       console.log("sauvegarde="+nomFichier);
 // POUR VERSION SEND FICHIER
   // Optionnel : Forcer le navigateur à télécharger le fichier plutôt qu'à essayer de l'ouvrir
@@ -361,7 +363,9 @@ fastify.get('/backup_bd', async (request, reply) => {
 // reply.type('application/json);
  // reply.send({ lien: "curl.exe -F file=@C:\<Users\Downloads>\datas.tar.gz http://192.168.1.131:<PORT_SERVER-API>/upload" });
 });
+
   });
+ 
   }
   catch (err) {
     fastify.log.error(err);
@@ -372,21 +376,21 @@ fastify.get('/backup_bd', async (request, reply) => {
 fastify.get('/restore_bd', async (request, reply) => {
   try {
     // Use an absolute, validated path to avoid command injection
-    const scriptPath = path.resolve('src/restore.sh');
-
+    const scriptPath = path.resolve('/opt/server-api/src/restore.sh');
+    postContainer("gladys","stop")
 // Execute the script
     return await new Promise ((resolve, reject) => {
       exec(`sh "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
         if (error) {
           // Log and reject on error
           fastify.log.error(error);
-          return reject(reply.code(500).send({ error: 'Backup failed', details: stderr || error.message }));
+          return reject(reply.code(500).send({ error: 'Restore failed', details: stderr || error.message }));
         }
-  reply.type('application/json');
-  
- reply.send({ lien: "Bases de données sauvegardées" });
+        else {  reply.type('application/json');  
+                reply.send({ lien: "Bases de données récupérées" });}
 });
-  });
+ 
+  postContainer("gladys","start") }); 
   }
   catch (err) {
     fastify.log.error(err);
@@ -424,14 +428,17 @@ const rep =  await createInstContainer(containerId,scriptPath)
       case ".py":  
       case ".sh":
         const response = await axios.post('http://python-service:5004/run', { file } );
-        return response.data;
+         if (file=="list_files_vol.sh") {return response.data.valeur}
+         else {
+          return response.data;}
+        
         break;
       case ".lua": console.log("file="+file) ;
         const reponse = await axios.post('http://lua:5104/run', { file } , {
         headers: { 'Content-Type': 'application/json' }
         })
         .catch(error => console.error(error));
-        return  reponse.data;    
+        return  JSON.parse(reponse.data);    
         break;
       break;
       default:

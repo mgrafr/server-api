@@ -268,6 +268,14 @@ Exemple pour une notification Pushover:
 
 1.1.1 Téléversement du script bash
 ==================================
+- 
+|image24|
+
+|image25|
+
+|image26|
+
+|image27|
 
 1.1.2 Exécution du script
 =========================
@@ -314,3 +322,11 @@ voir le § :ref:`dd`
    :width: 600px
 .. |image23| image:: ../img/image23.webp
    :width: 500px
+.. |image24| image:: ../img/image24.webp
+   :width: 700px
+.. |image25| image:: ../img/image25.webp
+   :width: 700px
+.. |image26| image:: ../img/image26.webp
+   :width: 700px
+.. |image27| image:: ../img/image27.webp
+   :width: 700px

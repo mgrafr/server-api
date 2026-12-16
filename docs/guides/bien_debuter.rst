@@ -260,6 +260,10 @@ réponses : - {"info":"Le module <NOM MODULE> est déjà présent dans le fichie
 
 1.Requêtes depuis Gladys Assistant
 ----------------------------------
+.. IMPORTANT::
+
+   l'url à utilser est **http://127.0.0.1:3004**
+
 1.1	Exécution d'un script bash
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 |image22|
@@ -298,7 +302,6 @@ réception de la notification:
 
 |image23|
 
-----------------------------------
 1.2	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
@@ -309,11 +312,11 @@ réception de la notification:
 
 Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
-1.2	Restauration des Bases de données
+1.3	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
-   Comme pour les sauvegardes les restauration ne peuvent être téléversées que depuis un navigateur si elle ont été téléchargée
+   Comme pour les sauvegardes les restauration ne peuvent être téléversées que depuis un navigateur si elle ont été téléchargée;  voir ce § :ref:`0.2.1 Commandes`
 
 
 

@@ -330,11 +330,15 @@ fastify.get('/', function (request, reply) {
     .send({ statut:"OK" })
 })
 
-fastify.get('/backup_bd', async (request, reply) => {
-  try {
+fastify.get('/backup/:ind', async (request, reply) => {
+ const ind = request.params.ind?.trim();
+    const list_ind = ['web', 'data', 'bd']; 
+  if (!list_ind.includes(ind)) {
+    return reply.code(400).send({ erreur: 'Lieu de sauvegarde invalide.' });
+  } 
+    try {
     // Use an absolute, validated path to avoid command injection
     const scriptPath = path.resolve('/opt/server-api/src/save.sh');
-
 // Execute the script
     return await new Promise ((resolve, reject) => {
       exec(`sh "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
@@ -343,29 +347,43 @@ fastify.get('/backup_bd', async (request, reply) => {
           fastify.log.error(error);
           return reject(reply.code(500).send({ error: 'Backup failed', details: stderr || error.message }));
         }
-       
+      console.log(`ind: ${ind}`);
       let nomFichier = fs.readFileSync('/opt/server-api/backups/sauvegarde.txt','utf8');
       nomFichier=nomFichier.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '').replace(/[\u00A0\u202F\u2007]/g, ' ').trim()
-      console.log("sauvegarde="+nomFichier);
-// POUR VERSION SEND FICHIER
+     console.log("sauvegarde="+nomFichier);
+     if (ind === 'web') {  
+  // POUR VERSION SEND FICHIER
   // Optionnel : Forcer le navigateur à télécharger le fichier plutôt qu'à essayer de l'ouvrir
   reply.header('Content-Disposition', `attachment; filename="${nomFichier}"`);
-
   // Définir le bon type MIME pour une archive .tar.gz: gzip
   reply.type('application/x-tar');
   // --------------------------------------------------"-------------
   const filePath = "/opt/server-api/backups/"+nomFichier;
-  reply.send(fs.createReadStream(filePath)); //pour gladys
- // ------------------------------------------------------------------
+  reply.send(fs.createReadStream(filePath)); 
+   }
+  // sans l'option précédente-----------------------------------------------------
   // Envoyer le fichier (le chemin est relatif au dossier 'root' défini plus haut)
- // return reply.sendFile(nomFichier);
+  //return reply.sendFile(nomFichier);
+    else if (ind === 'data')   { 
+        exec('cp /opt/server-api/backups/'+nomFichier+'  /opt/server-api/data/'+nomFichier , (err, output, stderr) => {
+        if (err) {
+          // Log and reject on error
+          fastify.log.error(error);
+          return;
+        }
+       console.log("Output: \n", output) }) ;
+    reply.type('application/json');
+    reply.send( { Fichier : `"${nomFichier}" envoyé avec succès dans data` } );
+  }
   //------------------------------------------------------------------
-// reply.type('application/json);
- // reply.send({ lien: "curl.exe -F file=@C:\<Users\Downloads>\datas.tar.gz http://192.168.1.131:<PORT_SERVER-API>/upload" });
-});
-
+  else if (ind === 'bd')   {
+  reply.type('application/json');
+   reply.send({ lien: "curl.exe -F file=@C:\<Users\Downloads>\datas.tar.gz http://192.168.1.131:"+PORT+"/upload" });
+  }
+    });
+    //return { Fichier : "${nomFichier} envoyé avec succès." } 
   });
- 
+
   }
   catch (err) {
     fastify.log.error(err);
@@ -377,7 +395,7 @@ fastify.get('/restore_bd', async (request, reply) => {
   try {
     // Use an absolute, validated path to avoid command injection
     const scriptPath = path.resolve('/opt/server-api/src/restore.sh');
-    postContainer("gladys","stop")
+
 // Execute the script
     return await new Promise ((resolve, reject) => {
       exec(`sh "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
@@ -389,8 +407,7 @@ fastify.get('/restore_bd', async (request, reply) => {
         else {  reply.type('application/json');  
                 reply.send({ lien: "Bases de données récupérées" });}
 });
- 
-  postContainer("gladys","start") }); 
+  });
   }
   catch (err) {
     fastify.log.error(err);

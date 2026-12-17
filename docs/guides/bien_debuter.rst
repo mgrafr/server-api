@@ -201,7 +201,9 @@ réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FIC
 
 .. code-block::
 
-   /backup_bd   //sauvegarde des bases de données de Gladys
+   /backup/<OPTION>   //sauvegarde des bases de données de Gladys
+   // OPTIONS: web à partir d'un navigateur; data: vers /opt/server-api/data 
+   // bd: lien CURL pour récupérer la sauvegarde depui un PC distant
 
 réponse : |image17| 
 

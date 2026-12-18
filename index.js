@@ -26,9 +26,17 @@ fastify.register(require('@fastify/cors'), {
 });
 // POUR VERSION SEND FICHIER
 // Enregistrement du plugin avec le dossier contenant vos fichiers publics
+
+fastify.register(fastifyStatic, {
+  root: path.join(__dirname, 'public'),
+  prefix: '/public/', // optional: default '/'
+  });
+
+
 fastify.register(fastifyStatic, {
   root: '/opt/server-api/backups',
-  prefix: '/opt/server-api/backups/', // Optionnel : préfixe pour vos URL (ex: /public/mon-fichier.pdf)
+  prefix: '/opt/server-api/backups',
+  decorateReply: false // the reply decorator has been added by the first plugin registration
 });
 
 function isURL(str) {
@@ -250,6 +258,68 @@ fastify.get('/upload', async (request, reply) => {
   `);
 });
 
+
+
+// Échappe les caractères spéciaux HTML dans le nom affiché
+const echapperHtml = texte =>
+  texte
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+fastify.get('/telecharger/:name', async (request, reply) => {
+  const safeName = path.basename(request.params.name); // bloque la traversée de dossier
+  const filePath = path.join(process.cwd(), 'public', safeName);
+
+  if (!fs.existsSync(filePath)) {
+    return reply.code(404).send({ error: 'Fichier introuvable' });
+  }
+
+  const stream = fs.createReadStream(filePath);
+
+  return reply
+    .header('Content-Disposition', `attachment; filename="${safeName}"`)
+    .header('Content-Type', 'application/octet-stream')
+    .send(stream);
+});
+
+
+fastify.get('/load_db', async (request, reply) => {
+  const dossierCible = path.resolve(__dirname, 'public');
+   try {
+  
+    // withFileTypes permet d'ignorer les sous-dossiers
+    const entrees =  fs.readdirSync(dossierCible, { withFileTypes: true } );
+    const fichiers = entrees.filter(entree => entree.isFile());
+
+   const listeHtml = fichiers
+      .map(
+        fichier =>
+          `<li><a href="telecharger/${encodeURIComponent(fichier.name)}">${echapperHtml(fichier.name)}</a></li>`
+      )
+      .join('');
+
+    reply.type('text/html').send(`
+      <!DOCTYPE html>
+      <html lang="fr">
+      <head><meta charset="UTF-8"><title>Téléchargements</title></head>
+      <body>
+        <h1>Fichiers disponibles</h1>
+        <ul>${listeHtml}</ul>
+      </body>
+      </html>
+    `);
+  } catch (err) {
+    return reply.code(500).send('Erreur lors de la lecture du dossier.');
+  }
+});
+
+
+
+
+
+
 fastify.get('/add_mod_js', async (request, reply) => {
   const url = request.query.url.trim();
   const name = request.query.name?.trim();
@@ -364,8 +434,8 @@ fastify.get('/backup/:ind', async (request, reply) => {
   // sans l'option précédente-----------------------------------------------------
   // Envoyer le fichier (le chemin est relatif au dossier 'root' défini plus haut)
   //return reply.sendFile(nomFichier);
-    else if (ind === 'data')   { 
-        exec('cp /opt/server-api/backups/'+nomFichier+'  /opt/server-api/data/'+nomFichier , (err, output, stderr) => {
+    else if (ind === 'data')   {  const fileData = "/opt/server-api/backups/"+nomFichier;
+        exec('cp '+fileData+' /opt/server-api/data/'+nomFichier+' && cp '+fileData+'  /data/'+nomFichier, (err, output, stderr) => {
         if (err) {
           // Log and reject on error
           fastify.log.error(error);
@@ -376,16 +446,20 @@ fastify.get('/backup/:ind', async (request, reply) => {
     reply.send( { Fichier : `"${nomFichier}" envoyé avec succès dans data` } );
   }
   //------------------------------------------------------------------
-  else if (ind === 'bd')   {
-  reply.type('application/json');
-   reply.send({ lien: "curl.exe -F file=@C:\<Users\Downloads>\datas.tar.gz http://192.168.1.131:"+PORT+"/upload" });
-  }
-    });
-    //return { Fichier : "${nomFichier} envoyé avec succès." } 
+  else if (ind === 'bd')   { const fileServ = "/opt/server-api/backups/"+nomFichier;
+        exec('cp '+fileServ+' /opt/server-api/js/public/backups/'+nomFichier , (err, output, stderr) => {
+        if (err) {
+          // Log and reject on error
+          fastify.log.error(error);
+          return;
+        };
+    reply.type('application/json');
+    reply.send({ lien_de_téléchargement : "http://192.168.1.131:5024" });
   });
-
-  }
-  catch (err) {
+    };
+      });
+  });
+}catch (err) {
     fastify.log.error(err);
     return reply.code(500).send({ error: 'Unexpected server error' });
   }
@@ -439,9 +513,7 @@ const rep =  await createInstContainer(containerId,scriptPath)
       message: `Ajout script ${scriptPath} à CMD.`,
       docker: rep
     };
-    
-
-        break;
+      break;
       case ".py":  
       case ".sh":
         const response = await axios.post('http://python-service:5004/run', { file } );

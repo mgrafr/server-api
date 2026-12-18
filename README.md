@@ -36,6 +36,7 @@ project\
 - [ ] http://**IP SERVER**:3004/backup/\<web, data, bd\> // to back up databases\
 - [ ] http://**IP SERVER**:3004/upload // uploading db, py, sh, lua files, ...\
 - [ ] http://**IP SERVER**:3004/restore\<web, data, bd\> // to restore databases\
+- [ ] http://**IP SERVEUR**:3004/load_db // to download the database backups\
 - [ ] http://**IP SERVER**:3004/script/\<SCRIPT_NAME ARG1 ARG2...\> // to run a script\
       // If an argument is composed of several words, it must be surrounded by quotation marks\
       // so that The shell considers it as a single argument.\
@@ -118,6 +119,7 @@ project\
  - [ ] http://**IP SERVEUR**:3004/backup/\<web, data, bd\> // pour sauvegarder les bases de données\
  - [ ] http://**IP SERVER**:3004/upload // téléversement de fichiers db,py,sh,lua, ...\
  - [ ] http://**IP SERVEUR**:3004/restore/\<web, data, bd\> // pour restaurer les bases de données\
+ - [ ] http://**IP SERVEUR**:3004/load_db // pour télécharger les sauvegardes des bases de données\
  - [ ] http://**IP SERVEUR**:3004/script/<NOM_SCRIPT ARG1 ARG2...\> // pour exécuter un script\
        // si un argument est composé de plusieurs mots il faut l’entourer de guillemets pour que\
        // le shell le considère comme un seul argument.\

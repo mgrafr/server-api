@@ -9,28 +9,31 @@ This Node.js server allows you to:
 
 project\
 ├─ server-api *fastify* //# Code Fastify\
-│  ├─ index.js\
-│  ├─ package.json\
-│  ├─ js   # API docker (Docker container) \
-│  │  ├─ server.js\
-│  │  ├─ modules/ contains the uploaded js scripts\
-│  │  │  ├─ test.js\
-│  │  ├─ node_modules/ //for the imported modules\
-│  ├─ python-service/  # API Python (container docker)\
-│  │  ├─ gunicorn  # web server security\   
-│  │  ├─ app.py # Flask\
-│  │  ├─ requirements.txt\
-│  ├─ lua   # Serveur LUA  \
-│  │  ├─ app.lua # LUA server docker\
-│  │  ├─ modules/  containing the Lua scripts\
-│  │  │  ├─ file.lua \
-│  ├─ scripts/  External scripts (.py, .sh, .lua)\
-│  │  ├─ test.py\
-│  │  ├─ test.sh\
-│  │  ├─ list_files_vol.sh  //display container named python_packages\
-│  ├─ server-api-compose.yml\
-│  ├─ .env
-
+   ├─ index.js\
+   ├─ package.json\
+   ├─ js   # API docker (Docker container) \
+      ├─ server.js\
+      ├─ modules/ contains the uploaded js scripts\
+      │  ├─ test.js\
+      ├─ node_modules/ //for the imported modules\
+   ├─ python-service/  # API Python (container docker)\
+      ├─ gunicorn  # web server security\   
+      ├─ app.py # Flask\
+      ├─ requirements.txt\
+   ├─ lua   # Serveur LUA  \
+      ├─ app.lua # LUA server docker\
+      ├─ modules/  containing the Lua scripts\
+         ├─ file.lua \
+   ├─ scripts/  External scripts (.py, .sh, .lua)\
+      ├─ test.py\
+      ├─ test.sh\
+      ├─ list_files_vol.sh  //display container named python_packages\
+   ├─ server-api-compose.yml\
+   ├─ .env
+   ├─ src/
+      ├─ save.sh   //scripts performing backups & restores\  
+      ├─ restore.sh\
+      
 ## Features
  
 - [ ] http://**IP SERVER**:3004/backup/\<web, data, bd\> // to back up databases\
@@ -93,26 +96,29 @@ Ce serveur node js permet:\
 
 project\
  ├─ server-api *fastify*    # Code Fastify\
- │  ├─ index.js\
- │  ├─ package.json\
- │  ├─ js   # API docker (Conteneur Docker) \
- │  │  ├─ server.js\
- │  │  ├─ modules/ contient les scripts js téléversés\
- │  │  │  ├─ test.js\
- │  │  ├─ node_modules/ pour les modules importés\
- │  ├─ python-service   # API Python (Conteneur Docker) \
- │  │  ├─ gunicorn //  sécurisation serveur web\
- │  │  ├─ app.py // Flask\
- │  │  ├─ requirements.txt\
- │  ├─ lua   Serveur LUA Seulement Conteneur Docker\
- │  │  ├─ modules/ contains the uploaded js scripts\
- │  │  │  ├─ file.lua \
- │  ├─ scripts/         Scripts externes (.py, .sh,)\
- │  │  ├─ test.py\
- │  │  ├─ test.sh\
- │  │  ├─ list_files_vol.sh  //afficher conteneur nommé python_packages\
- │  ├─ server-api-compose.yml\
- │  ├─ .env
+    ├─ index.js\
+    ├─ package.json\
+    ├─ js   # API docker (Conteneur Docker) \
+       ├─ server.js\
+       ├─ modules/ contient les scripts js téléversés\
+          ├─ test.js\
+       ├─ node_modules/ pour les modules importés\
+    ├─ python-service   # API Python (Conteneur Docker) \
+       ├─ gunicorn //  sécurisation serveur web\
+       ├─ app.py // Flask\
+       ├─ requirements.txt\
+    ├─ lua   Serveur LUA Seulement Conteneur Docker\
+       ├─ modules/ contains the uploaded js scripts\
+          ├─ file.lua \
+    ├─ scripts/         Scripts externes (.py, .sh,)\
+       ├─ test.py\
+       ├─ test.sh\
+       ├─ list_files_vol.sh  //afficher conteneur nommé python_packages\
+    ├─ server-api-compose.yml\
+    ├─ .env
+    ├─ src/
+       ├─ save.sh   //scripts effectuant les sauvegardes & restaurations\  
+       ├─ restore.sh\
  
  ##  Fonctionnalités
  

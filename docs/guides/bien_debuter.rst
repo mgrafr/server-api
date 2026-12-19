@@ -218,7 +218,9 @@ réponse : |image17|
     //          data: à partir de la dernière sauvegarde enregistrée dans server-api
     //          bd: apès un /load_db 
 
-|image19| 
+|image19|
+
+|image29| 
 
 réponse :{"lien":"Bases de données récupérées"}
 
@@ -369,4 +371,6 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image27| image:: ../img/image27.webp
    :width: 700px
 .. |image28| image:: ../img/image28.webp
+   :width: 400px
+.. |image29| image:: ../img/image29.webp
    :width: 400px

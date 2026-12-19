@@ -9,30 +9,30 @@ This Node.js server allows you to:
 
 project\
 ├─ server-api *fastify* //# Code Fastify\
-...├─ index.js\
-...├─ package.json\
-...├─ js   # API docker (Docker container) \
-......├─ server.js\
-......├─ modules/ contains the uploaded js scripts\
-.........├─ test.js\
-......├─ node_modules/ //for the imported modules\
-...├─ python-service/  # API Python (container docker)\
-.........├─ gunicorn  # web server security\   
-.........├─ app.py # Flask\
-.........├─ requirements.txt\
-...├─ lua   # Serveur LUA  \
-.........├─ app.lua # LUA server docker\
-.........├─ modules/  containing the Lua scripts\
-............├─ file.lua \
-...├─ scripts/  External scripts (.py, .sh, .lua)\
-......├─ test.py\
-......├─ test.sh\
-......├─ list_files_vol.sh  //display container named python_packages\
-...├─ server-api-compose.yml\
-...├─ .env
-...├─ src/
-......├─ save.sh   //scripts performing backups & restores\  
-......├─ restore.sh\
+&nbsp;&nbsp; ├─ index.js\
+&nbsp;&nbsp; ├─ package.json\
+&nbsp;&nbsp; ├─ js   # API docker (Docker container) \
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ server.js\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ modules/ contains the uploaded js scripts\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ test.js\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ node_modules/ //for the imported modules\
+&nbsp;&nbsp; ├─ python-service/  # API Python (container docker)\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ gunicorn  # web server security\   
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ app.py # Flask\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ requirements.txt\
+&nbsp;&nbsp; ├─ lua   # Serveur LUA  \
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ app.lua # LUA server docker\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ modules/  containing the Lua scripts\
+&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; ├─ file.lua \
+&nbsp;&nbsp; ├─ scripts/  External scripts (.py, .sh, .lua)\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ test.py\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ test.sh\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ list_files_vol.sh  //display container named python_packages\
+&nbsp;&nbsp; ├─ server-api-compose.yml\
+&nbsp;&nbsp; ├─ .env\
+&nbsp;&nbsp; ├─ src/\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ save.sh   //scripts performing backups & restores\  
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ restore.sh\
       
 ## Features
  
@@ -96,29 +96,29 @@ Ce serveur node js permet:\
 
 project\
  ├─ server-api *fastify*    # Code Fastify\
-    ├─ index.js\
-    ├─ package.json\
-    ├─ js   # API docker (Conteneur Docker) \
-       ├─ server.js\
-       ├─ modules/ contient les scripts js téléversés\
-          ├─ test.js\
-       ├─ node_modules/ pour les modules importés\
-    ├─ python-service   # API Python (Conteneur Docker) \
-       ├─ gunicorn //  sécurisation serveur web\
-       ├─ app.py // Flask\
-       ├─ requirements.txt\
-    ├─ lua   Serveur LUA Seulement Conteneur Docker\
-       ├─ modules/ contains the uploaded js scripts\
-          ├─ file.lua \
-    ├─ scripts/         Scripts externes (.py, .sh,)\
-       ├─ test.py\
-       ├─ test.sh\
-       ├─ list_files_vol.sh  //afficher conteneur nommé python_packages\
-    ├─ server-api-compose.yml\
-    ├─ .env
-    ├─ src/
-       ├─ save.sh   //scripts effectuant les sauvegardes & restaurations\  
-       ├─ restore.sh\
+&nbsp;&nbsp; ├─ index.js\
+&nbsp;&nbsp; ├─ package.json\
+&nbsp;&nbsp; ├─ js   # API docker (Conteneur Docker) \
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ server.js\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ modules/ contient les scripts js téléversés\
+&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; ├─ test.js\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ node_modules/ pour les modules importés\
+&nbsp;&nbsp; ├─ python-service   # API Python (Conteneur Docker) \
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ gunicorn //  sécurisation serveur web\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ app.py // Flask\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ requirements.txt\
+&nbsp;&nbsp; ├─ lua   Serveur LUA Seulement Conteneur Docker\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ modules/ contains the uploaded js scripts\
+&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; ├─ file.lua \
+&nbsp;&nbsp; ├─ scripts/         Scripts externes (.py, .sh,)\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ test.py\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ test.sh\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ list_files_vol.sh  //afficher conteneur nommé python_packages\
+&nbsp;&nbsp; ├─ server-api-compose.yml\
+&nbsp;&nbsp; ├─ .env\
+&nbsp;&nbsp; ├─ src/\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ save.sh   //scripts effectuant les sauvegardes & restaurations\  
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ restore.sh\
  
  ##  Fonctionnalités
  

@@ -3,6 +3,7 @@ const http = require('http');
 const Fastify = require('fastify');
 const fastify = Fastify({ logger: true });
 const { exec } = require('child_process');
+const { execFile } = require('child_process');
 const path = require('path');
 const fastifyStatic = require('@fastify/static');
 const fastifyMultipart = require('@fastify/multipart')
@@ -435,7 +436,7 @@ fastify.get('/backup/:ind', async (request, reply) => {
   // Envoyer le fichier (le chemin est relatif au dossier 'root' défini plus haut)
   //return reply.sendFile(nomFichier);
     else if (ind === 'data')   {  const fileData = "/opt/server-api/backups/"+nomFichier;
-        exec('cp '+fileData+' /opt/server-api/data/'+nomFichier+' && cp '+fileData+'  /data/'+nomFichier, (err, output, stderr) => {
+        exec('rm bd_* && cp '+fileData+'  /data/'+nomFichier, (err, output, stderr) => {
         if (err) {
           // Log and reject on error
           fastify.log.error(error);
@@ -447,14 +448,16 @@ fastify.get('/backup/:ind', async (request, reply) => {
   }
   //------------------------------------------------------------------
   else if (ind === 'bd')   { const fileServ = "/opt/server-api/backups/"+nomFichier;
-        exec('cp '+fileServ+' /opt/server-api/js/public/backups/'+nomFichier , (err, output, stderr) => {
+     const res = "sql" + nomFichier.slice(2);
+    console.log('res='+res);
+        exec('cp '+fileServ+' /opt/server-api/public/'+res , (err, output, stderr) => {
         if (err) {
           // Log and reject on error
           fastify.log.error(error);
           return;
         };
     reply.type('application/json');
-    reply.send({ lien_de_téléchargement : "http://192.168.1.131:5024" });
+    reply.send({ lien_de_téléchargement : "http://192.168.1.131:3004/load_db" });
   });
     };
       });
@@ -465,14 +468,18 @@ fastify.get('/backup/:ind', async (request, reply) => {
   }
 });
 
-fastify.get('/restore_bd', async (request, reply) => {
-  try {
+fastify.get('/restore/:ind', async (request, reply) => {
+   const ind = request.params.ind?.trim();
+    const list_ind = ['web', 'data', 'bd']; 
+  if (!list_ind.includes(ind)) {
+    return reply.code(400).send({ erreur: 'Lieu de restauration invalide.' });
+  }
+    try { 
     // Use an absolute, validated path to avoid command injection
     const scriptPath = path.resolve('/opt/server-api/src/restore.sh');
-
-// Execute the script
+     // Execute the script
     return await new Promise ((resolve, reject) => {
-      exec(`sh "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
+      exec(`sh ${scriptPath} ${ind}` , { timeout: 60_000 }, (error, stdout, stderr) => {
         if (error) {
           // Log and reject on error
           fastify.log.error(error);

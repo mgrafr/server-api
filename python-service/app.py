@@ -49,7 +49,7 @@ def run_script():
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         return jsonify({
             "valeur": result.stdout.strip(),
-            #"statut erreur": result.stderr.strip(),
+            "statut erreur": result.stderr.strip(),
             "arguments": arguments,
             "exit_code": result.returncode
         })

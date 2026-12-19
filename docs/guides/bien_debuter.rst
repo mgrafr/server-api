@@ -1,0 +1,384 @@
+0. Infos pour bien débuter
+--------------------------
+*Cette application , une API qui permet de lancer des scripts sh, py, js & lua depuis Gladys Assistant*
+
+
+0.1	Prérequis, installation : différents choix
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+0.1.1 installation docker indépendante de Gladys 
+================================================
+télécharger les images docker selon votre besoin: 
+
+-	image du serveur, obligatoire : :darkblue:`docker pull ghcr.io/mgrafr/server-api:1.0.3`
+-  image du conteneur Python (application sh & py) :  :darkblue:`docker pull ghcr.io/mgrafr/python-service:1.0.4`
+-  image du conteneur LUA 'scripts lua uniquement : :darkblue:`docker pull ghcr.io/mgrafr/docker-lua:1.0.1`
+-  image du conteneur node js : :adrkblue:`docker pull ghcr.io/mgrafr/docker-js:1.0.1`
+
+Exemple pour server-api, avec la console en root:
+
+.. code-block::
+
+   docker pull docker pull ghcr.io/mgrafr/server-api:1.0.3
+
+|image10|
+
+0.1.1.1 installation avec git
+"""""""""""""""""""""""""""""
+.. admonition:: Installation du référentiel
+
+   - aller dans le répertoire /opt 
+
+   - cloner le référentiel  :adrkblue:`server-api`
+
+   .. code-block:: 
+
+     cd /opt
+     git clone https://github.com/mgrafr/server-api.git server-api
+
+  |image11| 
+
+0.1.1.2 installation depuis l'archive zip
+"""""""""""""""""""""""""""""""""""""""""
+.. admonition:: téléchargement & extraxtion
+
+   - aller dans le répertoire /opt 
+
+   - télécharger le code
+
+   .. code-block:: 
+
+      cd /opt 
+      wget wget https://github.com/mgrafr/server-api/archive/refs/heads/main.zip
+      unzip main.zip
+      mv server-api-main server-api
+
+   |image12|
+
+0.1.1.3 Docker compose
+""""""""""""""""""""""
+   - Suivant vos besoins python, bash, lua ou javascript, supprimer les services qui seront inutilisés; chaque service est un conteneur.
+
+    - python-service pour python
+    - lua pour LUA
+    - js pour javascript node
+    - python_packages (conteneur nommé)
+   
+   .. note:: 
+
+      Python utilise aussi un conteneur nommé python_packages; en supprimant le service python-service, supprimer aussi ce conteneur 
+   
+   .. code-block:: 
+
+      services:
+        api:
+          image: ghcr.io/mgrafr/server-api:1.0.3
+      # container_name: python-service  image: mgrafr/server-api:v9
+          container_name: server-api
+          ports:
+            - " ${PORT_WEB_SERVER_API:-3004}:3004"
+          environment:
+            - NODE_ENV=production
+            - USER=root
+          volumes:
+            - /opt/server-api:/fastify
+            - /var/run/docker.sock:/var/run/docker.sock
+            - /var/lib/gladysassistant:/var/lib/gladysassistant
+          restart: unless-stopped
+
+        python-service:
+          image: mgrafr/python-service:v4
+      #   image: ghcr.io/mgrafr/python-service:1.0.4
+          container_name: python-service
+          ports:
+            - "${PORT_WEB_PY_SERVICE}:5004"
+          environment:
+            - NODE_ENV=production
+            - PYTHONUNBUFFERED=1
+          volumes:
+            - /opt/server-api/scripts:/opt/server-api/scripts
+            - /opt/server-api/python-service/requirements.txt:/app/requirements.txt
+            - python_packages:/opt/venv/lib/python3.12/site-packages # Garde les paquets en cache
+          command: >
+            sh -c "pip install --no-cache-dir --break-system-packages -r requirements.txt && \
+            gunicorn app:app --bind 0.0.0.0:5004"
+          restart: unless-stopped
+        lua:
+          image: mgrafr/docker-lua:v1  # Image avec Lua + Luarocks
+          # image: ghcr.io/mgrafr/docker-lua:1.0.1
+          container_name: docker-lua
+          volumes:
+            - /opt/server-api/lua/modules:/app/modules  # Monte le dossier local dans /app/modules
+          ports:
+            - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
+        js:
+          image: mgrafr/docker-js:v1  # Image docker.io
+          image: ghcr.io/mgrafr/docker-js:1.0.1
+          container_name: js
+          volumes:
+            - /opt/server-api/js/modules:/app/modules  # Monte le dossier local dans modules
+            - /opt/server-api/js/node_modules:/app/node_modules  # Monte le dossier local dans node_modules
+          ports:
+            - "${PORT_WEB_JS}:5024"
+      volumes:
+        python_packages:
+ 
+   |image13|
+   
+0.1.1.4 Lancement du serveur d'api 
+"""""""""""""""""""""""""""""""""" 
+.. code-block::
+
+   (sudo)docker compose -f server-api-compose.yml up -d
+   
+|image14|   
+   
+|image15| 
+
+0.1.1.4 Chemin de la BD de Gladys
+"""""""""""""""""""""""""""""""""
+Le chemin est choisi dans gladys-compose.yml lors des son installation.
+
+La sauvegarde de la base de données par server-api dépend donc de son emplacement; le fichier "save.sh" qui effectue la sauvegarde accepte 2 emplacements:
+- /var/lib/gladysassistant
+- /var/gladysassistant
+
+.. important::
+
+   Si un autre chemin est choisi, FAIRE UN LIEN SYMBOLIQUE VERS /var/lib/gladysassistant ou /var/gladysassistant
+
+   .. code-block::
+
+      ln -s <REPERTOIRE DE GLADYSASSISTANT DIFFERENT> /var/lib/gladysassistant  // ou /var/gladysassistant
+
+0.1.2 installation node indépendante de Gladys 
+==============================================
+.. note:: 
+
+   Seul le serveur API peut fonctionner directement avec nodejs; pour effectuer des requêtses vers les serveurs python, lua ou js il est impératif d'installer docker et de lancer ces différents conteneurs
+
+    Les requêtes /backup_bd et restore_bd fonctionnent et n'ont pas besoin des autres serveurs
+
+.. IMPORTANT::
+
+   pour un fonctionnement correct, indiquer à server-api que l'adresse des serveurs se trouve à l'ip 127.0.0.1
+
+   .. code-block::
+
+      echo 127.0.0.1   python-service  >>  /etc/hosts
+      echo 127.0.0.1   lua  >>  /etc/hosts 
+
+0.1.2.1 Lancement du serveur d'api 
+"""""""""""""""""""""""""""""""""" 
+.. code-block::
+
+   cd /opt/server-api
+   (sudo)node index.js
+
+0.2 Requêtes en http
+^^^^^^^^^^^^^^^^^^^^
+Depuis un navigateur ou depuis Gladys Assistant:
+
+.. code-block::
+
+   http://<IP de SERVER-API>/<COMMANDE>/<ARGUMENTS1 ARGUMENT2 ...>
+
+0.2.1 Commandes
+===============
+.. code-block::
+
+   /   //vérifier le bon fonctionnement du serveur
+
+réponse : {"statut":"OK"}
+
+.. code-block::
+
+   /upload  //téléverser un fichier vers le serveur
+
+|image16| 
+
+réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FICHIER>}
+
+.. code-block::
+
+   /backup/<OPTION>   //sauvegarde des bases de données de Gladys
+   // OPTIONS: web à partir d'un navigateur; 
+   //data: vers /data (conteneur nommé)
+   //bd: vers le dossier publique de serveur /opt/server-api/public
+
+réponse : |image17| 
+
+.. note::
+
+   Pour une approche plus fiable, :darkblue:`.backup` la commande intégrée de SQLite  est utilisée. Cela garantit que la base de données reste dans un état cohérent lors de la création de la sauvegarde.
+
+.. code-block::
+
+   /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
+
+réponse :
+   
+
+.. code-block::
+
+   /restore/<OPTION>   //restauration des bases de données Gladys
+    // OPTIONS: web à partir d'un upload navigateur; 
+    //          data: à partir de la dernière sauvegarde enregistrée dans server-api
+    //          bd: apès un /load_db 
+
+**Option "web"** : Avant /restore faire /upload
+
+|image19|
+
+**Option "bd"** Avant faire : /load_db
+
+    |image29| 
+
+** Option "data" :
+
+    |image28| 
+
+réponse :{"lien":"Bases de données récupérées"}
+
+.. IMPORTANT::
+
+   assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.Ci-dessous, le fichier téléversé par /upload ou /load_db, :darkblue:`.tar.gz` sera dézipé et supprimé lors de la restauration
+
+   |image20| 
+
+.. code-block::
+
+   /script/list_files_vol.sh  //afficher le content du conteneur "python_packages", modules python
+
+réponse :
+
+|image18| 
+
+.. code-block::
+
+   /script/<SCRIPT PY? SH? LUA OU JS><ARG1 ARD2 ...  //exécution d'un script
+
+réponse :
+
+.. code-block::
+
+   /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
+
+réponses : - "info":"Le module <NOM MODULE> est déjà présent dans le fichier."
+           -  "info":"`Module <NOM MODULE> ajouté avec succès."
+
+ |image21| 
+
+.. code-block::
+
+   /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>   //ajout d'un module JS
+
+.. code-block::
+
+   /ct/<NOM CONTENEUR>/<COMMANDE>   //'start', 'restart', 'stop' d'un conteneur
+
+1.Requêtes depuis Gladys Assistant
+----------------------------------
+.. IMPORTANT::
+
+   l'url à utilser est **http://127.0.0.1:3004** ou **http://localhost:3004**
+
+1.1	Exécution d'un script bash
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+|image22|
+
+1.1.1 Téléversement du script bash
+==================================
+
+1.1.2 Exécution du script
+=========================
+
+Exemple pour une notification Pushover:
+
+**Créer une scène**
+
+- *Choisir un déclencheur*
+
+   |image24|
+
+- *Indiquer la requête HTTP à effectuer*
+
+   |image25|
+
+- *Réponse du serveur* : la notification a été envoyée
+
+   |image26|
+
+.. IMPORTANT::
+
+   La requête fonctionne mais elle ne peut être enregistrée dans l'état; pour éviter cette erreur [0][0].url" must be a valid uri. il faut remplacer les espaces dans l'url par %20 'ceque font les navigateurs et ce que fait cetainement lors de l'essai Gladys)
+
+   |image27|
+
+1.1.3 Résultat
+==============
+réception de la notification:
+
+|image23|
+
+1.2	Sauvegarde des Bases de données
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. note::
+
+   pour récupérer la sauvegarde sur "téléchargements" d'un ordinateur, Gladys  ne peut être utilisé, seule la requête depuis un navigateur est possible
+
+   voir ce § :ref:`0.2.1 Commandes`
+
+Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
+
+1.3	Restauration des Bases de données
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. note::
+
+   Comme pour les sauvegardes les restauration ne peuvent être téléversées que depuis un navigateur si elle ont été téléchargée;  voir ce § :ref:`0.2.1 Commandes`
+
+
+
+
+
+
+.. |image10| image:: ../img/image10.webp
+   :width: 600px
+.. |image11| image:: ../img/image11.webp
+   :width: 600px
+.. |image12| image:: ../img/image12.webp
+   :width: 700px
+.. |image13| image:: ../img/image13.webp
+   :width: 700px
+.. |image14| image:: ../img/image14.webp
+   :width: 400px
+.. |image15| image:: ../img/image15.webp
+   :width: 400px
+.. |image16| image:: ../img/image16.webp
+   :width: 500px
+.. |image17| image:: ../img/image17.webp
+   :width: 450px
+.. |image18| image:: ../img/image18.webp
+   :width: 500px
+.. |image19| image:: ../img/image19.webp
+   :width: 650px
+.. |image20| image:: ../img/image20.webp
+   :width: 500px
+.. |image21| image:: ../img/image21.webp
+   :width: 400px
+.. |image22| image:: ../img/image22.webp
+   :width: 600px
+.. |image23| image:: ../img/image23.webp
+   :width: 500px
+.. |image24| image:: ../img/image24.webp
+   :width: 700px
+.. |image25| image:: ../img/image25.webp
+   :width: 700px
+.. |image26| image:: ../img/image26.webp
+   :width: 700px
+.. |image27| image:: ../img/image27.webp
+   :width: 700px
+.. |image28| image:: ../img/image28.webp
+   :width: 400px
+.. |image29| image:: ../img/image29.webp
+   :width: 400px

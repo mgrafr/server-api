@@ -11,7 +11,7 @@ services:
     volumes:
       - /opt/server-api/scripts:/opt/server-api/scripts
       - /opt/server-api/python-service/requirements.txt:/app/requirements.txt
-      - python_packages:/usr/local/lib/python3.12/site-packages # Garde les paquets en cache
+      - python_packages:/opt/venv/lib/python3.12/site-packages # Garde les paquets en cache
     command: >
       sh -c "pip install --no-cache-dir --break-system-packages -r requirements.txt && \
       gunicorn app:app --bind 0.0.0.0:5004"

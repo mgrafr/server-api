@@ -1,15 +1,16 @@
-# Use an Node.js image
-FROM node:lts-bookworm-slim
 
-# Set the working directory inside the container
+FROM node:24-alpine
+
 WORKDIR /app
-# Copy package.json and package-lock.json
+
+RUN apk add --no-cache git
+ENV NODE_ENV=production
+WORKDIR /app
+# Install dependencies first for better Docker layer caching
 COPY package*.json ./
-# Install application dependencies
 RUN npm install
-# Copy the rest of the application source code
-USER root
 COPY . .
+USER root
 # Expose port 5024
 EXPOSE 5024
 

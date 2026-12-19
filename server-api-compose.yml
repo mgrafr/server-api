@@ -9,10 +9,10 @@ services:
       - NODE_ENV=production
       - USER=root
     volumes:
-      - /opt/server-api:/fastify
+      - /opt/server-api:/opt/server-api
       - /var/run/docker.sock:/var/run/docker.sock
-      #- /opt/server-api/python-service/requirements.txt:/fastify/python-service/requirements.txt
-      - /var/lib/gladysassistant:/var/lib/gladysassistant
+      - /var/gladysassistant:/var/gladysassistant
+      - data:/data
     restart: unless-stopped
 
   python-service:
@@ -52,3 +52,4 @@ services:
       - "${PORT_WEB_JS}:5024"
 volumes:
   python_packages:
+  data:

@@ -1,6 +1,8 @@
-#!/usr/bin/env bash
+#!/usr/binbash
 ## pour ssai
- cp /opt/server-api/backups/bd_*.tar.gz  /opt/server-api/uploads/bd_*.tar.gz 
+if [[ -n "$1" ]]; then
+cp /opt/server-api/backups/bd_*.tar.gz  /opt/server-api/uploads/bd_*.tar.gz 
+fi
 # --------------------------------------------------------------------------
 RESTORE_DIR="/opt/server-api/uploads"
 fichier="/var/lib/gladysassistant/gladys-production.db"
@@ -21,8 +23,13 @@ cd $RESTORE_DIR
 echo "[$(date)] Starting Docker restore" >> "$LOG_FILE"
 # RESTAURATION
 echo "[$(date)] exporting datas vers :"$RESTORE_DATAS_GLADYS >> "$LOG_FILE"
-tar -xzf bd_*.tar.gz
-rm -R bd_*.tar.gz
+fich=` ls -got | grep \.gz$ | head -1 | awk '{print $7 }' ` 
+tar -xzf $fich
+# tar -xzf bd_*.tar.gz
+if [ -f "$fich" ]; then
+rm -R $fich
+fi
+# rm -R sql_*.tar.gz
 chmod 777 "$RESTORE_DIR/$RESTORE_DB"
 sqlite3 $RESTORE_DIRDB ".restore '$RESTORE_DIR/$RESTORE_DB'" 2>> "$LOG_FILE"
 if [ $? -ne 0 ]; then

@@ -213,17 +213,16 @@ réponse : |image17|
 
 .. code-block::
 
-   /restore_bd   //restauration des bases de données Gladys
+   /restore/<OPTION>   //restauration des bases de données Gladys
+    // OPTIONS: web à partir d'un upload navigateur; 
+    //          data: à partir de la dernière sauvegarde enregistrée dans server-api
+    //          bd: apès un /load_db 
 
-.. note::
+|image19| 
 
-   faire un /upload pour télécharger la sauvegarde
+réponse :{"lien":"Bases de données récupérées"}
 
-   |image19| 
-
-   réponse : {"message":"Fichier enregistré avec succès","filename":"bd_<TIMESTAMP>.tar.gz"}
-
-   Le fichier est enregistré dans :darkblue:`/opt/server-api/uploads`; assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.
+assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.
 
    |image20| 
 
@@ -235,7 +234,15 @@ réponse : {"lien":"Bases de données récupérées"}
 
 réponse :
 
-  |image18| 
+|image18| 
+
+.. code-block::
+
+   /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
+
+|image27|
+
+réponse :
 
 .. code-block::
 
@@ -357,6 +364,9 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 700px
 .. |image25| image:: ../img/image25.webp
    :width: 700px
+
+.. |image27| image:: ../img/image27.webp
+   :width: 400px
 .. |image26| image:: ../img/image26.webp
    :width: 700px
 .. |image27| image:: ../img/image27.webp

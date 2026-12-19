@@ -240,7 +240,7 @@ réponse :
 
    /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
 
-|image27|
+|image28|
 
 réponse :
 
@@ -364,10 +364,9 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 700px
 .. |image25| image:: ../img/image25.webp
    :width: 700px
-
-.. |image27| image:: ../img/image27.webp
-   :width: 400px
 .. |image26| image:: ../img/image26.webp
    :width: 700px
 .. |image27| image:: ../img/image27.webp
    :width: 700px
+.. |image28| image:: ../img/image28.webp
+   :width: 400px

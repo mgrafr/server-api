@@ -202,8 +202,9 @@ réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FIC
 .. code-block::
 
    /backup/<OPTION>   //sauvegarde des bases de données de Gladys
-   // OPTIONS: web à partir d'un navigateur; data: vers /opt/server-api/data 
-   // bd: lien CURL pour récupérer la sauvegarde depui un PC distant
+   // OPTIONS: web à partir d'un navigateur; 
+   //data: vers /data (conteneur nommé)
+   //bd: vers le dossier publique de serveur /opt/server-api/public
 
 réponse : |image17| 
 
@@ -213,22 +214,37 @@ réponse : |image17|
 
 .. code-block::
 
+   /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
+
+réponse :
+   
+
+.. code-block::
+
    /restore/<OPTION>   //restauration des bases de données Gladys
     // OPTIONS: web à partir d'un upload navigateur; 
     //          data: à partir de la dernière sauvegarde enregistrée dans server-api
     //          bd: apès un /load_db 
 
+**Option "web"** : Avant /restore faire /upload
+
 |image19|
 
-|image29| 
+**Option "bd"** Avant faire : /load_db
+
+    |image29| 
+
+** Option "data" :
+
+    |image28| 
 
 réponse :{"lien":"Bases de données récupérées"}
 
-assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.
+.. IMPORTANT::
+
+   assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.Ci-dessous, le fichier téléversé par /upload ou /load_db, :darkblue:`.tar.gz` sera dézipé et supprimé lors de la restauration
 
    |image20| 
-
-réponse : {"lien":"Bases de données récupérées"}
 
 .. code-block::
 
@@ -240,14 +256,6 @@ réponse :
 
 .. code-block::
 
-   /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
-
-|image28|
-
-réponse :
-
-.. code-block::
-
    /script/<SCRIPT PY? SH? LUA OU JS><ARG1 ARD2 ...  //exécution d'un script
 
 réponse :
@@ -256,8 +264,8 @@ réponse :
 
    /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
 
-réponses : - {"info":"Le module <NOM MODULE> est déjà présent dans le fichier."}
-           -  {"info":"`Module <NOM MODULE> ajouté avec succès."}
+réponses : - "info":"Le module <NOM MODULE> est déjà présent dans le fichier."
+           -  "info":"`Module <NOM MODULE> ajouté avec succès."
 
  |image21| 
 
@@ -273,7 +281,7 @@ réponses : - {"info":"Le module <NOM MODULE> est déjà présent dans le fichie
 ----------------------------------
 .. IMPORTANT::
 
-   l'url à utilser est **http://127.0.0.1:3004**
+   l'url à utilser est **http://127.0.0.1:3004** ou **http://localhost:3004**
 
 1.1	Exécution d'un script bash
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

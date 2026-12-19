@@ -1,13 +1,12 @@
 
 FROM node:24-alpine
 #LABEL org.opencontainers.image.source https://github.com/mgra-fr/server-api
-RUN apk update && apk add bash  --no-cache bash nodejs npm sqlite git
+RUN apk update && apk add bash  --no-cache bash nodejs npm sqlite sqlite-dev git
 
-RUN  mkdir -p /opt/server-api/backups &  mkdir -p /opt/server-api/data & mkdir -p /opt/server-api/uploads
-RUN chmod -R 777 /opt/server-api/data & chmod -R 777 /opt/server-api/backups & chmod -R 777 /opt/server-api/uploads
+RUN mkdir -p /opt/server-api/backups &  mkdir -p /opt/server-api/uploads
+RUN chmod -R 777 /opt/server-api/backups & chmod -R 777 /opt/server-api/uploads
 
 RUN chown node:node /opt/server-api/backups 
-RUN chown node:node /opt/server-api/data
 
 RUN mkdir -p /data && chown node:node /data
 VOLUME ["/data"]
@@ -29,6 +28,7 @@ RUN npm install --only=production
 # Copier le reste du code source
 COPY --chown=node:node . .
 RUN chmod +x src/save.sh
+RUN chmod +x src/restore.sh
 
 EXPOSE 3004
 

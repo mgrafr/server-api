@@ -197,6 +197,10 @@ réponse : {"statut":"OK"}
 
 |image16| 
 
+Suivant leur extension, les fichiers sont stockés dans ke bon réperoire
+
+|image30| 
+
 réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FICHIER>}
 
 .. code-block::
@@ -289,11 +293,20 @@ réponses : - "info":"Le module <NOM MODULE> est déjà présent dans le fichier
 
 1.1.1 Téléversement du script bash
 ==================================
+Ici on téléverse le script fabric.sh du § :ref:`1.2 Exécution du script python lancer par un svript bash`
+
+|image32|
+
+|image31|
 
 1.1.2 Exécution du script
 =========================
 
 Exemple pour une notification Pushover:
+
+.. admonition:: le script sh
+
+   |image33|
 
 **Créer une scène**
 
@@ -311,7 +324,7 @@ Exemple pour une notification Pushover:
 
 .. IMPORTANT::
 
-   La requête fonctionne mais elle ne peut être enregistrée dans l'état; pour éviter cette erreur [0][0].url" must be a valid uri. il faut remplacer les espaces dans l'url par %20 'ceque font les navigateurs et ce que fait cetainement lors de l'essai Gladys)
+   La requête fonctionne mais elle ne peut être enregistrée dans l'état; pour éviter cette erreur :red:`[0][0].url" must be a valid uri`. il faut remplacer les espaces dans l'url par %20 'ceque font les navigateurs et ce que fait cetainement lors de l'essai Gladys)
 
    |image27|
 
@@ -321,7 +334,36 @@ réception de la notification:
 
 |image23|
 
-1.2	Sauvegarde des Bases de données
+1.2 Exécution du script python lancer par un svript bash
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs, dans une base de données mysql distante ; dz execute fabric.sh; qui lance fabfile.py;
+
+- téléversement du script python
+
+|image34|
+
+|image36|
+
+- téléversement du script python et du module connext.py(scrip local)
+
+|image35|
+
+|image37|
+
+1.2.2 installation du module python fabric2
+===========================================
+.. note::
+
+   contrairement au fichiers, les modules peuvent être ajoutés depuis gladys car l'adreese xeb est connu par npm
+
+|image38|
+
+1.2.2 Exécution des scripts
+===========================
+
+
+
+1.3	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -331,11 +373,11 @@ réception de la notification:
 
 Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
-1.3	Restauration des Bases de données
+1.4	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
-   Comme pour les sauvegardes les restauration ne peuvent être téléversées que depuis un navigateur si elle ont été téléchargée;  voir ce § :ref:`0.2.1 Commandes`
+   Comme pour les sauvegardes les restaurations ne peuvent être téléversées que depuis un navigateur où  elle ont été téléchargée ou sauvegardées;  voir ce § :ref:`0.2.1 Commandes`
 
 
 
@@ -382,3 +424,21 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 400px
 .. |image29| image:: ../img/image29.webp
    :width: 400px
+.. |image30| image:: ../img/image30.webp
+   :width: 400px
+.. |image31| image:: ../img/image31.webp
+   :width: 100px
+.. |image32| image:: ../img/image32.webp
+   :width: 220px
+.. |image33| image:: ../img/image33.webp
+   :width: 450px
+.. |image34| image:: ../img/image34.webp
+   :width: 550px
+.. |image35| image:: ../img/image35.webp
+   :width: 700px
+.. |image36| image:: ../img/image36.webp
+   :width: 700px
+.. |image37| image:: ../img/image37.webp
+   :width: 650px
+.. |image38| image:: ../img/image38.webp
+   :width: 700px

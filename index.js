@@ -373,7 +373,7 @@ fastify.get('/add_mod_py/:texte', async (request, reply) => {
     const content = await fsPromises.readFile(uploadMod, 'utf8');
     // Vérification ligne par ligne (évite de bloquer "requests" si "requests-oauthlib" est déjà présent)
     const lines = content.split(/\r?\n/).map(line => line.trim());
-    if (lines.includes(moduleName)) {
+    if (lines.includes(moduleName)===true) {
       return { info: `Le module "${moduleName}" est déjà présent dans le fichier.` };
     }
     // Ajout propre (gère le cas où le fichier ne se termine pas par un saut de ligne)

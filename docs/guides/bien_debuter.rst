@@ -328,6 +328,10 @@ Exemple pour une notification Pushover:
 
    |image27|
 
+*Infos de la console:*
+
+|image39|
+
 1.1.3 Résultat
 ==============
 réception de la notification:
@@ -442,3 +446,5 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 650px
 .. |image38| image:: ../img/image38.webp
    :width: 700px
+.. |image39| image:: ../img/image39.webp
+   :width: 500px   

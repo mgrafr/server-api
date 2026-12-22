@@ -135,7 +135,13 @@ Exemple pour server-api, avec la console en root:
    
 |image15| 
 
-0.1.1.4 Chemin de la BD de Gladys
+0.1.1.5 L les serveurs python, lua et js 
+"""""""""""""""""""""""""""""""""""""""" 
+serveur LUA
+
+|image43| 
+
+0.1.1.6 Chemin de la BD de Gladys
 """""""""""""""""""""""""""""""""
 Le chemin est choisi dans gladys-compose.yml lors des son installation.
 
@@ -461,4 +467,6 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image41| image:: ../img/image41.webp
    :width: 600px 
 .. |image42| image:: ../img/image42.webp
-   :width: 700px      
+   :width: 700px    
+.. |image43| image:: ../img/image43.webp
+   :width: 450px       

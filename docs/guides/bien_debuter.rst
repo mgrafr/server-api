@@ -264,6 +264,8 @@ réponse :
 
 réponse :
 
+|image42| 
+
 .. code-block::
 
    /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
@@ -337,6 +339,12 @@ Exemple pour une notification Pushover:
 réception de la notification:
 
 |image23|
+
+1.1.3 Autre exemple avec un scruipt py
+======================================
+|image41|
+
+|image40|
 
 1.2 Exécution du script python lancer par un svript bash
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -448,3 +456,9 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 700px
 .. |image39| image:: ../img/image39.webp
    :width: 500px   
+.. |image40| image:: ../img/image40.webp
+   :width: 700px   
+.. |image41| image:: ../img/image41.webp
+   :width: 600px 
+.. |image42| image:: ../img/image42.webp
+   :width: 700px      

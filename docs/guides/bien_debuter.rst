@@ -397,7 +397,7 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
    Comme pour les sauvegardes les restaurations ne peuvent être téléversées que depuis un navigateur où  elle ont été téléchargée ou sauvegardées;  voir ce § :ref:`0.2.1 Commandes`
 
-
+|image44|
 
 
 
@@ -470,3 +470,5 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 700px    
 .. |image43| image:: ../img/image43.webp
    :width: 450px       
+.. |image44| image:: ../img/image44.webp
+   :width:500px       

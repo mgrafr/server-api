@@ -231,8 +231,9 @@ réponse : |image17|
 .. code-block::
 
    /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
+             // et la récupérer sur un autre PC
 
-réponse :
+réponse : |image46|
    
 
 .. code-block::
@@ -429,7 +430,7 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image16| image:: ../img/image16.webp
    :width: 500px
 .. |image17| image:: ../img/image17.webp
-   :width: 450px
+   :width: 400px
 .. |image18| image:: ../img/image18.webp
    :width: 500px
 .. |image19| image:: ../img/image19.webp
@@ -486,3 +487,5 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 500px       
 .. |image45| image:: ../img/image45.webp
    :width: 700px       
+.. |image46| image:: ../img/image46.webp
+   :width: 480px 

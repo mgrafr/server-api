@@ -272,6 +272,8 @@ réponse :
 
 |image42| 
 
+|image44| 
+
 .. code-block::
 
    /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
@@ -399,7 +401,11 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
 |image44|
 
+1.4 Appel direct des serveurs py lua et js
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1.4.1 LUA
 
+|image45|
 
 
 .. |image10| image:: ../img/image10.webp
@@ -472,3 +478,5 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 450px       
 .. |image44| image:: ../img/image44.webp
    :width:500px       
+.. |image45| image:: ../img/image45.webp
+   :width:700px       

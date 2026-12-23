@@ -29,7 +29,7 @@ Exemple pour server-api, avec la console en root:
 
    - aller dans le répertoire /opt 
 
-   - cloner le référentiel  :adrkblue:`server-api`
+   - cloner le référentiel  :darkblue:`server-api`
 
    .. code-block:: 
 
@@ -135,8 +135,8 @@ Exemple pour server-api, avec la console en root:
    
 |image15| 
 
-0.1.1.5 L les serveurs python, lua et js 
-"""""""""""""""""""""""""""""""""""""""" 
+0.1.1.5 Les serveurs python, lua et js 
+""""""""""""""""""""""""""""""""""""""
 serveur LUA
 
 |image43| 
@@ -157,17 +157,23 @@ La sauvegarde de la base de données par server-api dépend donc de son emplacem
 
       ln -s <REPERTOIRE DE GLADYSASSISTANT DIFFERENT> /var/lib/gladysassistant  // ou /var/gladysassistant
 
-0.1.2 installation node indépendante de Gladys 
-==============================================
+0.1.2 Exécution sans docker
+===========================
 .. note:: 
 
-   Seul le serveur API peut fonctionner directement avec nodejs; pour effectuer des requêtses vers les serveurs python, lua ou js il est impératif d'installer docker et de lancer ces différents conteneurs
+   Les serveurs SERVER-API et JS peuvent fonctionner sans Docker si nodejs est installé;ces serveurs restent indépendant et chacun ne peut éxécuter que certaines taches:
 
-    Les requêtes /backup_bd et restore_bd fonctionnent et n'ont pas besoin des autres serveurs
+   **server-api** permet la sauvegarde et la restauration des bases de données, requêtes /backup_bd et restore_bd
+
+   Le serveurs PYTHON et LUA peuvent éxécuter des scripts si python et lua si=ont installés; exemple, 
+   
+   .. code-block::
+   
+      curl -H 'Content-Type: application/json'   --json '{"file": "main.lua"}'   http://192.168.1.131:5014/run/
 
 .. IMPORTANT::
 
-   pour un fonctionnement correct, indiquer à server-api que l'adresse des serveurs se trouve à l'ip 127.0.0.1
+      pour un fonctionnement correct, indiquer à server-api que l'adresse des serveurs se trouve à l'ip 127.0.0.1
 
    .. code-block::
 
@@ -179,7 +185,7 @@ La sauvegarde de la base de données par server-api dépend donc de son emplacem
 .. code-block::
 
    cd /opt/server-api
-   (sudo)node index.js
+   (sudo)node index.js   
 
 0.2 Requêtes en http
 ^^^^^^^^^^^^^^^^^^^^
@@ -477,6 +483,6 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image43| image:: ../img/image43.webp
    :width: 450px       
 .. |image44| image:: ../img/image44.webp
-   :width:500px       
+   :width: 500px       
 .. |image45| image:: ../img/image45.webp
-   :width:700px       
+   :width: 700px       

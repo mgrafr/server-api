@@ -4,6 +4,7 @@ from flask import Flask, request, jsonify
 import subprocess
 import os
 PORT = 5004
+
 from flask_cors import CORS
 
 class Config:
@@ -39,7 +40,8 @@ def run_script():
     ext = script_file.split('.')[-1]
     cmd = []
     if ext == 'py':
-        cmd = ['python3', script_path, arguments]
+        
+        cmd = ['/opt/venv/bin/python', script_path, arguments]
     elif ext == 'sh':
         cmd = ['/bin/sh', script_path, arguments]
     else:
@@ -49,7 +51,7 @@ def run_script():
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         return jsonify({
             "valeur": result.stdout.strip(),
-            "statut erreur": result.stderr.strip(),
+            #"statut erreur": result.stderr.strip(),
             "arguments": arguments,
             "exit_code": result.returncode
         })

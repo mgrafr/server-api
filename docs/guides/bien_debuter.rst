@@ -233,7 +233,7 @@ réponse : |image17|
    /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
              // et la récupérer sur un autre PC
 
-réponse : |image46|
+réponse : |image29|
    
 
 .. code-block::
@@ -355,14 +355,20 @@ réception de la notification:
 
 |image23|
 
-1.1.3 Autre exemple avec un scruipt py
-======================================
+1.2 Exécution d'un script lua
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+|image47|
+
+1.3 Exécution d'uu script python 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1.3.1 Autre exemple d'une notification Pushover
+===============================================
 |image41|
 
 |image40|
 
-1.2 Exécution du script python lancer par un svript bash
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1.3.2 en cours
+==============
 Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs, dans une base de données mysql distante ; dz execute fabric.sh; qui lance fabfile.py;
 
 - téléversement du script python
@@ -377,20 +383,18 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 
 |image37|
 
-1.2.2 installation du module python fabric2
-===========================================
+1.3.2.1 installation du module python fabric2
+"""""""""""""""""""""""""""""""""""""""""""""
 .. note::
 
    contrairement au fichiers, les modules peuvent être ajoutés depuis gladys car l'adreese xeb est connu par npm
 
 |image38|
 
-1.2.2 Exécution des scripts
-===========================
+1.3.2.2 Exécution des scripts
+"""""""""""""""""""""""""""""
 
-
-
-1.3	Sauvegarde des Bases de données
+1.4	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -400,7 +404,7 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 
 Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
-1.4	Restauration des Bases de données
+1.5	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -408,7 +412,7 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
 |image44|
 
-1.4 Appel direct des serveurs py lua et js
+1.6 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 1.4.1 LUA
 
@@ -489,3 +493,5 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 700px       
 .. |image46| image:: ../img/image46.webp
    :width: 480px 
+.. |image47| image:: ../img/image47.webp
+   :width: 700px 

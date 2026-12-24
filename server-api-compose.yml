@@ -9,10 +9,10 @@ services:
       - NODE_ENV=production
       - USER=root
     volumes:
-      - /opt/server-api:/opt/server-api
+      - /opt/server-api:/fastify
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/gladysassistant:/var/gladysassistant
-      - data:/data
+      - /data:/data
     restart: unless-stopped
 
   python-service:
@@ -37,7 +37,8 @@ services:
     # image: ghcr.io/mgrafr/docker-lua:1.0.1
     container_name: docker-lua
     volumes:
-      - /opt/server-api/lua/modules:/app/modules  # Monte le dossier local dans /app/modules
+      - /opt/server-api/lua/scripts:/app/scripts  # Montage des scripts locaux
+      - lua_modules:/usr/local/share/lua/5.4  # Montage moudules luarocks 
     ports:
       - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
   js:
@@ -52,4 +53,4 @@ services:
       - "${PORT_WEB_JS}:5024"
 volumes:
   python_packages:
-  data:
+  lua_modules:  # modules luarocks 

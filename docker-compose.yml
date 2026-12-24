@@ -1,15 +1,15 @@
 services:
   api:
-    image: mgrafr/server-api:v9
+    image: mgrafr/server-api:v8
     ports:
-      - "3004:3004"
+      - "${PORT_WEB_SERVER_API:-3004}:3004"
     environment:
       - NODE_ENV=production
       - user=root
     volumes:
-      - /opt/server-api/scripts:/opt/server-api/scripts
-      - /opt/server-api/backups:/opt/server-api/backups
-      - /opt/server-api:/opt/server-api
-      - /var/lib/gladysassistant:/var/lib/gladysassistant
+      - /opt/server-api:/fastify
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/gladysassistant:/var/gladysassistant
+      - /data:/data
     restart: unless-stopped
 

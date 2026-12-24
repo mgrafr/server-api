@@ -35,8 +35,9 @@ fastify.register(fastifyStatic, {
 
 
 fastify.register(fastifyStatic, {
-  root: '/opt/server-api/backups',
-  prefix: '/opt/server-api/backups',
+  //root: '/opt/server-api/backups',
+  root: path.join(__dirname, 'backups'),
+  //prefix: '/opt/server-api/backups',
   decorateReply: false // the reply decorator has been added by the first plugin registration
 });
 
@@ -212,7 +213,7 @@ switch (ext) {
         var repertoire = 'uploads';
         break;
       case ".lua":
-       var repertoire = 'lua/modules';
+       var repertoire = 'lua/scripts';
         break;  
       case ".js":
        var repertoire = 'js/modules';
@@ -361,6 +362,8 @@ fastify.get('/add_mod_js', async (request, reply) => {
       }
  });
 
+
+ 
 fastify.get('/add_mod_py/:texte', async (request, reply) => {
   // Validation de sécurité : empêche l'injection de commandes ou de caractères invalides
   const moduleName = request.params.texte?.trim();
@@ -401,6 +404,35 @@ fastify.get('/', function (request, reply) {
     .send({ statut:"OK" })
 })
 
+
+/*fastify.get('/add_mod_lua/:file', async (request, reply) => {
+  try {
+    const { file } = request.params;
+     if (!file || typeof file !== 'string') {
+            reply.code(400);
+            return { error: 'Paramètre "file" requis' };
+        }
+const luaModtPath = path.join(process.cwd(), 'lua', 'modules');
+   // Execute the script
+    return await new Promise ((resolve, reject) => {
+      exec(`sh luarocks "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
+        if (error) {
+          // Log and reject on error
+          fastify.log.error(error);
+          return reject(reply.code(500).send({ error: 'Backup failed', details: stderr || error.message }));
+        }
+      
+    });
+  });
+  
+  } catch (err) {
+    request.log.error(err);
+    return reply.code(500).send({ erreur: 'Erreur lors de la mise à jour ou du redémarrage.', details: err.message });
+  }
+});
+*/
+   
+
 fastify.get('/backup/:ind', async (request, reply) => {
  const ind = request.params.ind?.trim();
     const list_ind = ['web', 'data', 'bd']; 
@@ -409,7 +441,8 @@ fastify.get('/backup/:ind', async (request, reply) => {
   } 
     try {
     // Use an absolute, validated path to avoid command injection
-    const scriptPath = path.resolve('/opt/server-api/src/save.sh');
+    const scriptPath = path.join(process.cwd(), 'src', 'save.sh');
+    //const scriptPath = path.resolve('/opt/server-api/src/save.sh');
 // Execute the script
     return await new Promise ((resolve, reject) => {
       exec(`sh "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
@@ -419,7 +452,8 @@ fastify.get('/backup/:ind', async (request, reply) => {
           return reject(reply.code(500).send({ error: 'Backup failed', details: stderr || error.message }));
         }
       console.log(`ind: ${ind}`);
-      let nomFichier = fs.readFileSync('/opt/server-api/backups/sauvegarde.txt','utf8');
+      let nomFichier = fs.readFileSync('backups/sauvegarde.txt','utf8');
+      //let nomFichier = fs.readFileSync('/opt/server-api/backups/sauvegarde.txt','utf8');
       nomFichier=nomFichier.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '').replace(/[\u00A0\u202F\u2007]/g, ' ').trim()
      console.log("sauvegarde="+nomFichier);
      if (ind === 'web') {  
@@ -429,14 +463,16 @@ fastify.get('/backup/:ind', async (request, reply) => {
   // Définir le bon type MIME pour une archive .tar.gz: gzip
   reply.type('application/x-tar');
   // --------------------------------------------------"-------------
-  const filePath = "/opt/server-api/backups/"+nomFichier;
+  const filePath = "backups/"+nomFichier;
+  //const filePath = "/opt/server-api/backups/"+nomFichier;
   reply.send(fs.createReadStream(filePath)); 
    }
   // sans l'option précédente-----------------------------------------------------
   // Envoyer le fichier (le chemin est relatif au dossier 'root' défini plus haut)
   //return reply.sendFile(nomFichier);
-    else if (ind === 'data')   {  const fileData = "/opt/server-api/backups/"+nomFichier;
-        exec('rm bd_* && cp '+fileData+'  /data/'+nomFichier, (err, output, stderr) => {
+   else if (ind === 'data')   {  const fileData = "backups/"+nomFichier;
+    //else if (ind === 'data')   {  const fileData = "/opt/server-api/backups/"+nomFichier;
+        exec('rm /data/bd_* && cp ' + fileData + '  /data/'+nomFichier, (err, output, stderr) => {
         if (err) {
           // Log and reject on error
           fastify.log.error(error);
@@ -447,10 +483,12 @@ fastify.get('/backup/:ind', async (request, reply) => {
     reply.send( { Fichier : `"${nomFichier}" envoyé avec succès dans data` } );
   }
   //------------------------------------------------------------------
-  else if (ind === 'bd')   { const fileServ = "/opt/server-api/backups/"+nomFichier;
+   else if (ind === 'bd')   { const fileServ = "backups/"+nomFichier;
+  //else if (ind === 'bd')   { const fileServ = "/opt/server-api/backups/"+nomFichier;
      const res = "sql" + nomFichier.slice(2);
     console.log('res='+res);
-        exec('cp '+fileServ+' /opt/server-api/public/'+res , (err, output, stderr) => {
+       exec('cp '+ fileServ + ' public/' + res , (err, output, stderr) => {
+        //exec('cp '+fileServ+' /opt/server-api/public/'+res , (err, output, stderr) => {
         if (err) {
           // Log and reject on error
           fastify.log.error(error);
@@ -476,7 +514,8 @@ fastify.get('/restore/:ind', async (request, reply) => {
   }
     try { 
     // Use an absolute, validated path to avoid command injection
-    const scriptPath = path.resolve('/opt/server-api/src/restore.sh');
+    const scriptPath = path.join(process.cwd(), 'src', 'restore.sh');
+    //const scriptPath = path.resolve('/opt/server-api/src/restore.sh');
      // Execute the script
     return await new Promise ((resolve, reject) => {
       exec(`sh ${scriptPath} ${ind}` , { timeout: 60_000 }, (error, stdout, stderr) => {
@@ -506,9 +545,10 @@ fastify.get('/script/:file', async (request, reply) => {
     const ext = path.extname(ar[0]);console.log("ext="+ext);
     switch (ext) {
       case ".js": console.log("file="+file) ;
-       //const scriptPath = path.resolve('/opt/server-api/scripts/test.js');
+       /////const scriptPath = path.resolve('/opt/server-api/scripts/test.js');
       // Chemin vers le script à lire
-const scriptPath = path.join('/opt/server-api/js/modules/',  file );
+        const scriptPath = path.join(process.cwd(), 'js', 'modules', 'file');
+      //const scriptPath = path.join('/opt/server-api/js/modules/',  file );
 const containerId = 'js'; 
 const rep =  await createInstContainer(containerId,scriptPath) 
 .then((output) => {
@@ -530,13 +570,14 @@ const rep =  await createInstContainer(containerId,scriptPath)
         
         break;
       case ".lua": console.log("file="+file) ;
-        const reponse = await axios.post('http://lua:5104/run', { file } , {
-        headers: { 'Content-Type': 'application/json' }
-        })
+      //const data ={ file: "main.lua"};
+      const data = {"file": "main.lua"};
+       console.log(JSON.stringify(data)); 
+       const reponse = await axios.post('http://lua:5014/run/', data )
         .catch(error => console.error(error));
-        return  JSON.parse(reponse.data);    
+        return  reponse.data;    
         break;
-      break;
+   
       default:
       message = "Invalid extension fichier.";
     }

@@ -9,7 +9,8 @@ RUN chmod -R 777 /opt/server-api/backups & chmod -R 777 /opt/server-api/uploads
 RUN chown node:node /opt/server-api/backups 
 
 RUN mkdir -p /data && chown node:node /data
-VOLUME ["/data"]
+RUN chmod -R 775 /data
+
 
 # Créer le répertoire de travail
 WORKDIR /fastify

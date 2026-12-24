@@ -219,12 +219,16 @@ réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FIC
 
    /backup/<OPTION>   //sauvegarde des bases de données de Gladys
    // OPTIONS: web à partir d'un navigateur; 
-   //data: vers /data (conteneur nommé)
+   //data: vers /data 
    //bd: vers le dossier publique de serveur /opt/server-api/public
 
 réponse : |image17| 
 
 .. note::
+
+Réponse, option "data"
+
+|image48|
 
    Pour une approche plus fiable, :darkblue:`.backup` la commande intégrée de SQLite  est utilisée. Cela garantit que la base de données reste dans un état cohérent lors de la création de la sauvegarde.
 
@@ -400,11 +404,17 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
-   pour récupérer la sauvegarde sur "téléchargements" d'un ordinateur, Gladys  ne peut être utilisé, seule la requête depuis un navigateur est possible
+   pour récupérer la sauvegarde sur "téléchargements" d'un ordinateur, Gladys  ne peut être utilisé, seule la requête depuis un navigateur est possible (concerne l'option "web")
 
    voir ce § :ref:`0.2.1 Commandes`
 
-Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
+Les sauvegardes depuis gladys sont enregistrées dans le serveur :
+
+- avec l'option "data" -> dans /opt/server-api/data
+- avec l'option "bd" -> dans /opt/server-api/public
+
+  |image49|
+
 
 1.5	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -498,3 +508,7 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
    :width: 480px 
 .. |image47| image:: ../img/image47.webp
    :width: 700px 
+.. |image48| image:: ../img/image48.webp
+   :width: 700px 
+.. |image49| image:: ../img/image49.webp
+   :width: 700px   

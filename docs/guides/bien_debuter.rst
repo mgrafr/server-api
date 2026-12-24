@@ -357,6 +357,8 @@ réception de la notification:
 
 1.2 Exécution d'un script lua
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Faire un /upload du fichier depuis le pc où il se trouve**  voir ce § :ref:`1.1.1 Téléversement du script bash`
+
 |image47|
 
 1.3 Exécution d'uu script python 
@@ -414,7 +416,8 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 
 1.6 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.4.1 LUA
+1.6.1 LUA
+=========
 
 |image45|
 
@@ -444,7 +447,7 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image21| image:: ../img/image21.webp
    :width: 400px
 .. |image22| image:: ../img/image22.webp
-   :width: 600px
+   :width: 700px
 .. |image23| image:: ../img/image23.webp
    :width: 500px
 .. |image24| image:: ../img/image24.webp
@@ -464,7 +467,7 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image31| image:: ../img/image31.webp
    :width: 100px
 .. |image32| image:: ../img/image32.webp
-   :width: 220px
+   :width: 420px
 .. |image33| image:: ../img/image33.webp
    :width: 450px
 .. |image34| image:: ../img/image34.webp
@@ -474,11 +477,11 @@ Les sauvegardes depuis gladys sont enregistrées dans /opt/server-api/data
 .. |image36| image:: ../img/image36.webp
    :width: 700px
 .. |image37| image:: ../img/image37.webp
-   :width: 650px
+   :width: 450px
 .. |image38| image:: ../img/image38.webp
    :width: 700px
 .. |image39| image:: ../img/image39.webp
-   :width: 500px   
+   :width: 600px   
 .. |image40| image:: ../img/image40.webp
    :width: 700px   
 .. |image41| image:: ../img/image41.webp

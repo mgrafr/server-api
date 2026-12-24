@@ -415,6 +415,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
   |image49|
 
+  |image50|
 
 1.5	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -511,4 +512,6 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image48| image:: ../img/image48.webp
    :width: 700px 
 .. |image49| image:: ../img/image49.webp
+   :width: 700px   
+.. |image50| image:: ../img/image50.webp
    :width: 700px   

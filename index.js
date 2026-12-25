@@ -471,7 +471,6 @@ fastify.get('/backup/:ind', async (request, reply) => {
   // Envoyer le fichier (le chemin est relatif au dossier 'root' défini plus haut)
   //return reply.sendFile(nomFichier);
    else if (ind === 'data')   {  const fileData = "backups/"+nomFichier;
-    //else if (ind === 'data')   {  const fileData = "/opt/server-api/backups/"+nomFichier;
         exec('rm /data/bd_* && cp ' + fileData + '  /data/'+nomFichier, (err, output, stderr) => {
         if (err) {
           // Log and reject on error
@@ -571,13 +570,14 @@ const rep =  await createInstContainer(containerId,scriptPath)
         break;
       case ".lua": console.log("file="+file) ;
       //const data ={ file: "main.lua"};
-      const data = {"file": "main.lua"};
+      const data = {"file": file.toString()};
        console.log(JSON.stringify(data)); 
        const reponse = await axios.post('http://lua:5014/run/', data )
         .catch(error => console.error(error));
-        return  reponse.data;    
+        if (file=="list.lua") {return reponse.data.output}
+        else {
+          return response.data;}
         break;
-   
       default:
       message = "Invalid extension fichier.";
     }

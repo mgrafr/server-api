@@ -34,11 +34,11 @@ services:
     restart: unless-stopped
   lua:
     image: mgrafr/docker-lua:v2  # Image avec Lua + Luarocks
-    # image: ghcr.io/mgrafr/docker-lua:1.0.1
+    # image: ghcr.io/mgrafr/docker-lua:1.0.2
     container_name: docker-lua
     volumes:
       - /opt/server-api/lua/scripts:/app/scripts  # Montage des scripts locaux
-      - lua_modules:/usr/local/share/lua/5.4  # Montage moudules luarocks 
+      - lua_modules:/usr/share/lua/5.4/luarocks # Montage moudules luarocks 
     ports:
       - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
   js:

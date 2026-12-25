@@ -271,6 +271,20 @@ réponse :{"lien":"Bases de données récupérées"}
 
 .. code-block::
 
+   /script/<SCRIPT PY? SH? LUA OU JS><ARG1 ARD2 ...  //exécution d'un script
+
+réponse :
+
+|image42| 
+
+|image44| 
+
+.. note::
+
+   Qes scripts pour lister les listes de modules python et lua existent dans scrips(python) & scripts/modules(lua)
+
+.. code-block::
+
    /script/list_files_vol.sh  //afficher le contenu du conteneur server-api_python_packages(liste des modules)
 
 réponse :
@@ -283,17 +297,7 @@ réponse :
 
 réponse :
 
-|image50| 
-
-.. code-block::
-
-   /script/<SCRIPT PY? SH? LUA OU JS><ARG1 ARD2 ...  //exécution d'un script
-
-réponse :
-
-|image42| 
-
-|image44| 
+|image51| 
 
 .. code-block::
 
@@ -375,6 +379,10 @@ réception de la notification:
 
 |image47|
 
+autre exemple : avec le script /opt/server-api/scripts/list_mod_vol.sh
+
+|image53|
+
 1.3 Exécution d'uu script python 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 1.3.1 Autre exemple d'une notification Pushover
@@ -435,9 +443,20 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 |image44|
 
-1.6 Appel direct des serveurs py lua et js
+1.6  Scrips disponibles dans server-api
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. note::
+
+   Ces scripts sont lancés avec /script/<SCRIPT>
+
+-  list_mod_vol.py : liste des modules python dans server-api/scripts
+-  list_modules.lua : liste des modules luarocks dans server-api/scripts/modules  
+   
+|image52|
+
+1.7 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.6.1 LUA
+1.7.1 LUA
 =========
 
 |image45|
@@ -512,7 +531,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image43| image:: ../img/image43.webp
    :width: 450px       
 .. |image44| image:: ../img/image44.webp
-   :width: 500px       
+   :width: 600px       
 .. |image45| image:: ../img/image45.webp
    :width: 700px       
 .. |image46| image:: ../img/image46.webp
@@ -526,4 +545,8 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image50| image:: ../img/image50.webp
    :width: 700px   
 .. |image51| image:: ../img/image51.webp
+   :width: 550px  
+.. |image52| image:: ../img/image53.webp
+   :width: 450px  
+.. |image53| image:: ../img/image53.webp
    :width: 550px  

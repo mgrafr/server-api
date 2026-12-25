@@ -49,7 +49,7 @@ if xx==nil then
                 body = cjson.encode({ erreur = "'file' pb" })
 end
                 -- Note : vous aviez mis en dur "modules/main.lua", remplacez par fic si besoin
-                local handle, err = io.popen("lua " .. fic, "r")
+                local handle, err = io.popen("lua5.4 " .. fic, "r")
                 if not handle then
                     response_headers:upsert(":status", "500")
                     body = cjson.encode({ error = "Failed to run script: " .. tostring(err) })

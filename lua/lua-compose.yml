@@ -6,7 +6,7 @@ services:
     container_name: docker-lua  
     volumes:
      - /opt/server-api/lua/scripts:/app/scripts  # Montage des scripts locaux
-     - lua_modules:/usr/local/share/lua/5.4  # Montage moudules luarocks 
+     - lua_modules:/usr/share/lua/5.4/luarocks  # Montage moudules luarocks 
     ports:
      - "${PORT_WEB_LUA}:5014"  # Expose le port 5014 du conteneur sur le port 5014 de l'hôte
     #command: lua main.lua            # Commande par défaut (peut être changée)

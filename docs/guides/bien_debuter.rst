@@ -104,11 +104,12 @@ Exemple pour server-api, avec la console en root:
             gunicorn app:app --bind 0.0.0.0:5004"
           restart: unless-stopped
         lua:
-          image: mgrafr/docker-lua:v1  # Image avec Lua + Luarocks
-          # image: ghcr.io/mgrafr/docker-lua:1.0.1
+          image: mgrafr/docker-lua:v2  # Image avec Lua + Luarocks
+          # image: ghcr.io/mgrafr/docker-lua:1.0.2
           container_name: docker-lua
           volumes:
-            - /opt/server-api/lua/modules:/app/modules  # Monte le dossier local dans /app/modules
+            - /opt/server-api/lua/scripts:/app/scripts  # Montage des scripts locaux
+            - lua_modules:/usr/share/lua/5.4/luarocks # Montage moudules luarocks 
           ports:
             - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
         js:
@@ -122,6 +123,7 @@ Exemple pour server-api, avec la console en root:
             - "${PORT_WEB_JS}:5024"
       volumes:
         python_packages:
+        lua_modules:  # modules luarocks 
  
    |image13|
    
@@ -269,11 +271,19 @@ réponse :{"lien":"Bases de données récupérées"}
 
 .. code-block::
 
-   /script/list_files_vol.sh  //afficher le content du conteneur "python_packages", modules python
+   /script/list_files_vol.sh  //afficher le contenu du conteneur server-api_python_packages(liste des modules)
 
 réponse :
 
 |image18| 
+
+.. code-block::
+
+   /script/list_modules.luu  //afficher le contenu du conteneur server-api_modules_lua(liste des modules)
+
+réponse :
+
+|image50| 
 
 .. code-block::
 
@@ -515,3 +525,5 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 700px   
 .. |image50| image:: ../img/image50.webp
    :width: 700px   
+.. |image51| image:: ../img/image51.webp
+   :width: 550px  

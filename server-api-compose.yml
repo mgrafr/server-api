@@ -33,7 +33,7 @@ services:
       gunicorn app:app --bind 0.0.0.0:5004"
     restart: unless-stopped
   lua:
-    image: mgrafr/docker-lua:v1  # Image avec Lua + Luarocks
+    image: mgrafr/docker-lua:v2  # Image avec Lua + Luarocks
     # image: ghcr.io/mgrafr/docker-lua:1.0.1
     container_name: docker-lua
     volumes:

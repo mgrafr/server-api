@@ -1,7 +1,7 @@
 
 services:
   lua:
-    image: mgrafr/docker-lua:v1  # Image avec Lua + Luarocks
+    image: mgrafr/docker-lua:v2  # Image avec Lua + Luarocks
     # image: ghcr.io/mgrafr/docker-lua:1.0.1 # image github
     container_name: docker-lua  
     volumes:

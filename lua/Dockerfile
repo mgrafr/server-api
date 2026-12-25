@@ -18,7 +18,8 @@ WORKDIR /app
 
 # Install Lua dependencies via LuaRocks
 RUN luarocks --lua-version=5.4 install http && \
-    luarocks --lua-version=5.4 install lua-cjson
+    luarocks --lua-version=5.4 install lua-cjson && \
+    luarocks --lua-version=5.4 install luafilesystem
 # Copy application source
 COPY app.lua /app/
 

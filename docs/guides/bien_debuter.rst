@@ -463,15 +463,15 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 |image44|
 
-1.6  Ajout d'un mpdule pythin ou luarocks
+1.6  Ajout d'un module python ou luarocks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **lua**
 
-|image44|
+|image56|
 
 
-1.7  Scrips disponibles dans server-api
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1.7  Scripts disponibles dans server-api
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
    Ces scripts sont lancés avec /script/<SCRIPT>
@@ -580,4 +580,6 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image54| image:: ../img/image54.webp
    :width: 500px
 .. |image55| image:: ../img/image55.webp
+   :width: 700px    
+.. |image56| image:: ../img/image56.webp
    :width: 700px    

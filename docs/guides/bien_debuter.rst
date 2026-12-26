@@ -317,13 +317,13 @@ réponses : - "succes": true,
 
 .. note::
 
-   la commabde bash est enregistrée dans le fichier sc.ch ; ce fichier est executé dans le conteneur docker
+   la commande bash est enregistrée dans le fichier sc.ch ; ce fichier est exécuté dans le conteneur LUA
 
    |image54| 
 
-   suivant les systeme d'exploitayion les modules sont enregistrés dans :
+   suivant les systèmes d'exploitation les modules sont enregistrés dans :
 
-   - /usr/local/share/lua/5.4
+   - /usr/local/share/lua/5.4   ou
    - /usr/share/lua/5.4/luarocks
 
    |image55| 

@@ -308,6 +308,26 @@ réponses : - "info":"Le module <NOM MODULE> est déjà présent dans le fichier
 
  |image21| 
 
+ .. code-block::
+
+   /add_mod_lua/<NOM DU MODULE LUA>   //ajout d'un module luarocks
+
+réponses : - "succes": true,
+           - "message": "Ajout script scripts/sc.sh à CMD."
+
+.. note::
+
+   la commabde bash est enregistrée dans le fichier sc.ch ; ce fichier est executé dans le conteneur docker
+
+   |image54| 
+
+   suivant les systeme d'exploitayion les modules sont enregistrés dans :
+
+   - /usr/local/share/lua/5.4
+   - /usr/share/lua/5.4/luarocks
+
+   |image55| 
+
 .. code-block::
 
    /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>   //ajout d'un module JS
@@ -443,7 +463,14 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 |image44|
 
-1.6  Scrips disponibles dans server-api
+1.6  Ajout d'un mpdule pythin ou luarocks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**lua**
+
+|image44|
+
+
+1.7  Scrips disponibles dans server-api
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -454,9 +481,9 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    
 |image52|
 
-1.7 Appel direct des serveurs py lua et js
+1.8 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.7.1 LUA
+1.8.1 LUA
 =========
 
 |image45|
@@ -550,3 +577,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 450px  
 .. |image53| image:: ../img/image53.webp
    :width: 550px  
+.. |image54| image:: ../img/image54.webp
+   :width: 500px
+.. |image55| image:: ../img/image55.webp
+   :width: 700px    

@@ -199,142 +199,194 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
 0.2.1 Commandes
 ===============
-.. code-block::
+.. admonition:: liste des commandes:
 
-   /   //vérifier le bon fonctionnement du serveur
+   - /              : *verifier ke statut du serveur*
+   - /upload        : *téléverser un fichier vers le serveur*
+   - /backup/<>     : *sauvegarde des bases de données de Gladys*
+   - /load_db       : *Pour choisir une sauvegarde depuis un PC*
+   - /restore/<>    : *restauration des bases de données Gladys*
+   - /script/<>     : *exécution d'un script*
+   - /script/list<> : *afficher le contenu des conteneurs *nommés*
+   - /add_mod_<>    : *ajout d'un package python ou lua*
+   - /ct/<>/        : *'start', 'restart', 'stop' d'un conteneur*
 
-réponse : {"statut":"OK"}
+0.2.2 Usages des commandes
+==========================
+.. admonition:: **/**
 
-.. code-block::
+   .. code-block::
 
-   /upload  //téléverser un fichier vers le serveur
+      /   //vérifier le bon fonctionnement du serveur
 
-|image16| 
+   réponse : {"statut":"OK"}
 
-Suivant leur extension, les fichiers sont stockés dans ke bon réperoire
+.. admonition:: **/upload**   //téléverser un fichier vers le serveur
 
-|image30| 
+   Suivant leur extension, les fichiers sont stockés dans le bon réperoire 
 
-réponse : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FICHIER>}
+    |image30|  
 
-.. code-block::
+   .. code-block::
 
-   /backup/<OPTION>   //sauvegarde des bases de données de Gladys
-   // OPTIONS: web à partir d'un navigateur; 
-   //data: vers /data 
-   //bd: vers le dossier publique de serveur /opt/server-api/public
+      /upload  
 
-réponse : |image17| 
+   |image16| 
 
-.. note::
+   **réponse** : {"message":"Fichier enregistré avec succès","filename":"<NOM DU FICHIER>}
+ 
+.. admonition:: **/backup/<OPTION>**  //sauvegarde des bases de données de Gladys
 
-Réponse, option "data"
-
-|image48|
-
-   Pour une approche plus fiable, :darkblue:`.backup` la commande intégrée de SQLite  est utilisée. Cela garantit que la base de données reste dans un état cohérent lors de la création de la sauvegarde.
-
-.. code-block::
-
-   /load_db  // Pour choisir une sauvegarde faite avec l'option "bd", depuis un PC
-             // et la récupérer sur un autre PC
-
-réponse : |image29|
+   - OPTIONS:
+    -  web: à partir d'un navigateur; 
+    -  data: vers /data 
+    -  bd: vers le dossier publique de serveur /opt/server-api/public
    
+   .. code-block::
 
-.. code-block::
+      /backup/<OPTION>   
+      
+   **réponse** , option "web" 
+   
+   |image17| 
 
-   /restore/<OPTION>   //restauration des bases de données Gladys
-    // OPTIONS: web à partir d'un upload navigateur; 
-    //          data: à partir de la dernière sauvegarde enregistrée dans server-api
-    //          bd: apès un /load_db 
+   **réponse** , option "data"
 
-**Option "web"** : Avant /restore faire /upload
+   |image48|
 
-|image19|
+   .. note::
 
-**Option "bd"** Avant faire : /load_db
+      Pour une approche plus fiable, :darkblue:`.backup` la commande intégrée de SQLite  est utilisée. Cela garantit que la base de données reste dans un état cohérent lors de la création de la sauvegarde.
 
-    |image29| 
+.. admonition:: **/load_db**  // Pour choisir une sauvegarde faite avec l'option "bd"
+   
+    Les sauvegardes avec l'option "bd" sont stockées dans le répertoire "public" du serveur et peuvent être téléchargées depuis un navigateur.
 
-** Option "data" :
+   .. code-block::
 
-    |image28| 
+      /load_db  
 
-réponse :{"lien":"Bases de données récupérées"}
+   **réponse** :
+   
+   |image29|
+   
+.. admonition:: **/restore/<OPTION>**   //restauration des bases de données Gladys
 
-.. IMPORTANT::
+   OPTIONS: 
+   -  web: à partir d'un upload navigateur; 
+      |image19| 
+   -  data: à partir de la dernière sauvegarde enregistrée dans le server
+      |image28| 
+   -  bd: apès un */load_db*    
+      |image29| 
+  
+   .. code-block::
 
-   assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.Ci-dessous, le fichier téléversé par /upload ou /load_db, :darkblue:`.tar.gz` sera dézipé et supprimé lors de la restauration
+      /restore/<OPTION>   
+     
+   **réponse** :{"lien":"Bases de données récupérées"}
 
-   |image20| 
+   .. IMPORTANT::
 
-.. code-block::
+      assurez-vous d’être d’accord pour remplacer la base de données existante, cette opération remplacera son contenu.Ci-dessous, le fichier téléversé par /upload ou /load_db, :darkblue:`.tar.gz` sera dézipé et supprimé lors de la restauration
 
-   /script/<SCRIPT PY? SH? LUA OU JS><ARG1 ARD2 ...  //exécution d'un script
+      |image20|
+      
+.. admonition:: **/script/<SCRIPT.XX><ARG1 ARG2 ...**  //exécution d'un script
 
-réponse :
+   -  XX : py, sh, js, lua  //extension des fichiers
+   -  ARGX : arguments
 
-|image42| 
+   .. code-block::
 
-|image44| 
+   /script/<SCRIPT.XX><ARG1 ARG2 ARG3 +
+ 
+   **réponse* :
 
-.. note::
+   |image42| 
 
-   Qes scripts pour lister les listes de modules python et lua existent dans scrips(python) & scripts/modules(lua)
+   |image44| 
 
-.. code-block::
+   .. note::
 
-   /script/list_files_vol.sh  //afficher le contenu du conteneur server-api_python_packages(liste des modules)
+      Des scripts pour lister les modules python et lua existent dans scrips(pour python) & lua/scripts(pour modules lua)
 
-réponse :
+.. admonition:: **/script/list_files_vol.sh**  //afficher le contenu du conteneur server-api_python_packages
 
-|image18| 
+   le conteneur est nommé et assure la persistance des packages python installés
+   
+   .. code-block::
 
-.. code-block::
+      /script/list_files_vol.sh  
 
-   /script/list_modules.luu  //afficher le contenu du conteneur server-api_modules_lua(liste des modules)
+   **réponse** :
 
-réponse :
+   |image18| 
 
-|image51| 
+.. admonition:: **/script/list_modules.lua  //afficher le contenu du conteneur server-api_modules_lua   
 
-.. code-block::
+   le conteneur est nommé et assure la persistance des modules lua  installés
+   
+   .. code-block::
 
-   /add_mod_py/<NOM DU MODULE PYTHON>   //ajout d'un package python
+      /script/list_modules.lua  
 
-réponses : - "info":"Le module <NOM MODULE> est déjà présent dans le fichier."
-           -  "info":"`Module <NOM MODULE> ajouté avec succès."
+   **réponse** :
 
- |image21| 
+   |image51| 
 
- .. code-block::
+ .. admonition:: **/add_mod_py/<NOM DU MODULE PYTHON>**   //ajout d'un package python  
 
-   /add_mod_lua/<NOM DU MODULE LUA>   //ajout d'un module luarocks
+   .. code-block::
 
-réponses : - "succes": true,
-           - "message": "Ajout script scripts/sc.sh à CMD."
+      /add_mod_py/<NOM DU MODULE PYTHON>
 
-.. note::
+   **réponses**
+   
+    - "info":"Le module <NOM MODULE> est déjà présent dans le fichier."
+    -  "info":"`Module <NOM MODULE> ajouté avec succès."
 
-   la commande bash est enregistrée dans le fichier sc.ch ; ce fichier est exécuté dans le conteneur LUA
+    |image21| 
 
-   |image54| 
+.. admonition:: **/add_mod_lua/<NOM DU MODULE LUA>   //ajout d'un module luarocks
+ 
+   .. code-block::
 
-   suivant les systèmes d'exploitation les modules sont enregistrés dans :
+      add_mod_lua/<NOM DU MODULE LUA>
 
-   - /usr/local/share/lua/5.4   ou
-   - /usr/share/lua/5.4/luarocks
+   **réponses** :
+   
+     - "succes": true,
+     - "message": "Ajout script scripts/sc.sh à CMD."
 
-   |image55| 
+   .. note::
 
-.. code-block::
+      la commande bash est enregistrée dans le fichier sc.ch ; ce fichier est exécuté dans le conteneur LUA
 
-   /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>   //ajout d'un module JS
+      |image54| 
 
-.. code-block::
+      suivant les systèmes d'exploitation les modules sont enregistrés dans :
 
-   /ct/<NOM CONTENEUR>/<COMMANDE>   //'start', 'restart', 'stop' d'un conteneur
+      - /usr/local/share/lua/5.4   ou
+      - /usr/share/lua/5.4/luarocks
+
+      |image55| 
+
+.. admonition:: **/add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>**  //ajout d'un module JS    
+
+   .. code-block::
+
+      /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>
+
+    **réponse:**     
+
+.. admonition:: **/ct/<NOM CONTENEUR>/<COMMANDE>**   //'start','restart','stop' d'un conteneur      
+
+   .. code-block::
+
+      /ct/<NOM CONTENEUR>/<COMMANDE>
+
+   **réponse**:   
 
 1.Requêtes depuis Gladys Assistant
 ----------------------------------
@@ -439,11 +491,29 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 """""""""""""""""""""""""""""
 Avant la migration domoticz envoyait au PC distant la température suivant ce format:
 
-|image64|
+|image64|   :red:`nom_de_la_table`#:darkgreen:`nom_du_champ_valeur`#:darkblue:`valeur`#:red:`datatime`
 
+pour faire un essai, envoyons **/script/fabric.sh%20temp_cave#valeur#25#2026-12-27** dand un navigateur:
 
+|image63|
 
+L'enregistrement dans la base de données distante mySQL est effectué:
 
+|image62|
+
+1.3.2.3 les différents scripts py
+"""""""""""""""""""""""""""""""""
+fabfile.py DANS LE CONTENEUR PYTHON
+
+|image59|
+
+sqlite_mysql.py SUR LE SERVEUR DISTANT
+
+|image60|
+
+Le fichier log
+
+|image61|
 
 1.4	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -507,7 +577,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image14| image:: ../img/image14.webp
    :width: 400px
 .. |image15| image:: ../img/image15.webp
-   :width: 400px
+   :width: 600px
 .. |image16| image:: ../img/image16.webp
    :width: 500px
 .. |image17| image:: ../img/image17.webp
@@ -537,7 +607,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image29| image:: ../img/image29.webp
    :width: 400px
 .. |image30| image:: ../img/image30.webp
-   :width: 400px
+   :width: 300px
 .. |image31| image:: ../img/image31.webp
    :width: 100px
 .. |image32| image:: ../img/image32.webp
@@ -545,7 +615,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image33| image:: ../img/image33.webp
    :width: 450px
 .. |image34| image:: ../img/image34.webp
-   :width: 550px
+   :width: 600px
 .. |image35| image:: ../img/image35.webp
    :width: 700px
 .. |image36| image:: ../img/image36.webp
@@ -589,6 +659,16 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 .. |image55| image:: ../img/image55.webp
    :width: 700px    
 .. |image56| image:: ../img/image56.webp
+   :width: 700px 
+.. |image59| image:: ../img/image59.webp
+   :width: 700px 
+.. |image60| image:: ../img/image60.webp
+   :width: 700px 
+.. |image61| image:: ../img/image61.webp
    :width: 700px    
+.. |image62| image:: ../img/image62.webp
+   :width: 650px    
+.. |image63| image:: ../img/image63.webp
+   :width: 700px      
 .. |image64| image:: ../img/image64.webp
    :width: 150px    

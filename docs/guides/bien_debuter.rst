@@ -411,8 +411,8 @@ autre exemple : avec le script /opt/server-api/scripts/list_mod_vol.sh
 
 |image40|
 
-1.3.2 en cours
-==============
+1.3.2 Script python lancé par un script bash
+============================================
 Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs, dans une base de données mysql distante ; dz execute fabric.sh; qui lance fabfile.py;
 
 - téléversement du script python
@@ -421,7 +421,7 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 
 |image36|
 
-- téléversement du script python et du module connext.py(scrip local)
+- téléversement du script python et du module connect.py(script local)
 
 |image35|
 
@@ -431,12 +431,19 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 """""""""""""""""""""""""""""""""""""""""""""
 .. note::
 
-   contrairement au fichiers, les modules peuvent être ajoutés depuis gladys car l'adreese xeb est connu par npm
+   contrairement au fichiers, les modules peuvent être ajoutés depuis gladys car l'adreese web est connu par npm
 
 |image38|
 
 1.3.2.2 Exécution des scripts
 """""""""""""""""""""""""""""
+Avant la migration domoticz envoyait au PC distant la température suivant ce format:
+
+|image64|
+
+
+
+
 
 1.4	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -583,3 +590,5 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 700px    
 .. |image56| image:: ../img/image56.webp
    :width: 700px    
+.. |image64| image:: ../img/image64.webp
+   :width: 150px    

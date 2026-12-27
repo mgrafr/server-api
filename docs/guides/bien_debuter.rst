@@ -491,7 +491,7 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 """""""""""""""""""""""""""""
 Avant la migration domoticz envoyait au PC distant la température suivant ce format:
 
-|image64|   :red:`nom_de_la_table`#:darkgreen:`nom_du_champ_valeur`#:darkblue:`valeur`#:red:`datatime`
+|image64| :red:`nom_de_la_table`#:green:`nom_du_champ_valeur`#:darkblue:`valeur`#:red:`datatime`
 
 pour faire un essai, envoyons **/script/fabric.sh%20temp_cave#valeur#25#2026-12-27** dand un navigateur:
 
@@ -503,6 +503,10 @@ L'enregistrement dans la base de données distante mySQL est effectué:
 
 1.3.2.3 les différents scripts py
 """""""""""""""""""""""""""""""""
+connect.py FICHIER CONFIG
+
+|image57|
+
 fabfile.py DANS LE CONTENEUR PYTHON
 
 |image59|

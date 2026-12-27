@@ -87,7 +87,7 @@ function postContainer(containerName,sours) {
   });
 }
 
-function createInstContainer(containerId,script_cmd) {
+function createInstContainer(containerId,script_cmd,sys) {
 console.log("containerId="+containerId+" script_cmd="+script_cmd);
     return new Promise((resolve, reject) => {
     let data = '';
@@ -95,7 +95,7 @@ console.log("containerId="+containerId+" script_cmd="+script_cmd);
       AttachStdout: true,
       AttachStderr: true,
       Tty: false, //Tty : false sauf si vous avez d un terminal. Avec Tty : true, Docker renvoie un flux terminal brut et stdout/stderr sont combinés.
-      Cmd: ["node", script_cmd]
+      Cmd: [sys, script_cmd]
     });
     // http.request() options should contain HTTP transport settings such as socketPath, path, method, and headers.
     const req = http.request(
@@ -318,10 +318,6 @@ fastify.get('/load_db', async (request, reply) => {
 });
 
 
-
-
-
-
 fastify.get('/add_mod_js', async (request, reply) => {
   const url = request.query.url.trim();
   const name = request.query.name?.trim();
@@ -363,7 +359,6 @@ fastify.get('/add_mod_js', async (request, reply) => {
  });
 
 
- 
 fastify.get('/add_mod_py/:texte', async (request, reply) => {
   // Validation de sécurité : empêche l'injection de commandes ou de caractères invalides
   const moduleName = request.params.texte?.trim();
@@ -405,32 +400,34 @@ fastify.get('/', function (request, reply) {
 })
 
 
-/*fastify.get('/add_mod_lua/:file', async (request, reply) => {
-  try {
-    const { file } = request.params;
-     if (!file || typeof file !== 'string') {
-            reply.code(400);
-            return { error: 'Paramètre "file" requis' };
-        }
-const luaModtPath = path.join(process.cwd(), 'lua', 'modules');
-   // Execute the script
-    return await new Promise ((resolve, reject) => {
-      exec(`sh luarocks "${scriptPath}"`, { timeout: 60_000 }, (error, stdout, stderr) => {
-        if (error) {
-          // Log and reject on error
-          fastify.log.error(error);
-          return reject(reply.code(500).send({ error: 'Backup failed', details: stderr || error.message }));
-        }
-      
-    });
-  });
-  
-  } catch (err) {
-    request.log.error(err);
-    return reply.code(500).send({ erreur: 'Erreur lors de la mise à jour ou du redémarrage.', details: err.message });
-  }
+fastify.get('/add_mod_lua/:module', async (request, reply) => {
+   const modName = request.params.module?.trim();
+ 
+const contenu = `#!/usr/bin/bash\nluarocks --lua-version=5.4 install ${ modName } `;
+try {
+  fs.writeFileSync('lua/scripts/sc.sh', contenu, { 
+    mode: 0o775, 
+    flags: 'w'  
+   });
+} catch (err) {
+  console.error(err);
+}
+ // Chemin vers le script à lire
+ const scriptSh = 'scripts/sc.sh';
+ //const scriptSh = path.join(process.cwd(), 'scripts', 'sc.sh');  
+     const containerId = 'docker-lua'; 
+const rep =  await createInstContainer(containerId,scriptSh,"bash") 
+.then((output) => {
+    console.log(output);
+  })
+  .catch(console.error);
+  return {
+      succes: true,
+      message: `Ajout script ${scriptSh} à CMD.`,
+      docker: rep
+    };
 });
-*/
+
    
 
 fastify.get('/backup/:ind', async (request, reply) => {
@@ -549,7 +546,7 @@ fastify.get('/script/:file', async (request, reply) => {
         const scriptPath = path.join(process.cwd(), 'js', 'modules', 'file');
       //const scriptPath = path.join('/opt/server-api/js/modules/',  file );
 const containerId = 'js'; 
-const rep =  await createInstContainer(containerId,scriptPath) 
+const rep =  await createInstContainer(containerId,scriptPath,"node") 
 .then((output) => {
     console.log(output);
   })
@@ -574,9 +571,9 @@ const rep =  await createInstContainer(containerId,scriptPath)
        console.log(JSON.stringify(data)); 
        const reponse = await axios.post('http://lua:5014/run/', data )
         .catch(error => console.error(error));
-        if (file=="list.lua") {return reponse.data.output}
+        if (file=="list_modules.lua") {return reponse.data.output}
         else {
-          return response.data;}
+          return reponse.data;}
         break;
       default:
       message = "Invalid extension fichier.";

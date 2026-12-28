@@ -202,9 +202,9 @@ Depuis un navigateur ou depuis Gladys Assistant:
 .. admonition:: liste des commandes:
 
    - /              : *verifier ke statut du serveur*
-   - /upload        : *téléverser un fichier vers le serveur*
+   - /upload    : *téléverser un fichier vers le serveur*
    - /backup/<>     : *sauvegarde des bases de données de Gladys*
-   - /load_db       : *Pour choisir une sauvegarde depuis un PC*
+   - /load_db    : *Pour choisir une sauvegarde depuis un PC*
    - /restore/<>    : *restauration des bases de données Gladys*
    - /script/<>     : *exécution d'un script*
    - /script/list<> : *afficher le contenu des conteneurs *nommés*
@@ -299,7 +299,7 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
    .. code-block::
 
-   /script/<SCRIPT.XX><ARG1 ARG2 ARG3 +
+      /script/<SCRIPT.XX><ARG1 ARG2 ARG3 +
  
    **réponse* :
 

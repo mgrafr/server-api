@@ -201,23 +201,23 @@ Depuis un navigateur ou depuis Gladys Assistant:
 ===============
 .. admonition:: liste des commandes:
 
-   - /              : *verifier ke statut du serveur*
-   - /upload    : *téléverser un fichier vers le serveur*
-   - /backup/<>     : *sauvegarde des bases de données de Gladys*
-   - /load_db    : *Pour choisir une sauvegarde depuis un PC*
-   - /restore/<>    : *restauration des bases de données Gladys*
-   - /script/<>     : *exécution d'un script*
-   - /script/list<> : *afficher le contenu des conteneurs *nommés*
-   - /add_mod_<>    : *ajout d'un package python ou lua*
-   - /ct/<>/        : *'start', 'restart', 'stop' d'un conteneur*
+   - /               *verifier ke statut du serveur*
+   - /upload         *téléverser un fichier vers le serveur*
+   - /backup/<>      *sauvegarde des bases de données de Gladys*
+   - /load_db        *Pour choisir une sauvegarde depuis un PC*
+   - /restore/<>     *restauration des bases de données Gladys*
+   - /script/<>      *exécution d'un script*
+   - /script/list<>  *afficher le contenu des conteneurs *nommés*
+   - /add_mod_<>     *ajout d'un package python ou lua*
+   - /ct/<>/         *'start', 'restart', 'stop' d'un conteneur*
 
 0.2.2 Usages des commandes
 ==========================
-.. admonition:: **/**
+.. admonition:: **/**  //vérifier le bon fonctionnement du serveur
 
    .. code-block::
 
-      /   //vérifier le bon fonctionnement du serveur
+      /   
 
    réponse : {"statut":"OK"}
 
@@ -301,7 +301,7 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
       /script/<SCRIPT.XX><ARG1 ARG2 ARG3 +
  
-   **réponse* :
+   **réponses* :
 
    |image42| 
 
@@ -527,12 +527,39 @@ Ce script concerne une notification sur un téléviseur LG
 
 1.4.1 Installation du module "lgtv"
 ===================================
+https://www.npmjs.com/package/lgtv
+
+.. code-block::
+
+   /add_module/js-lgtv
+
+.. important::
+
+   Dans ce module ancien le fichiers new1.js et index.js n'existe plus dans le référentiel,: le téléchager depuis https://github.com/mgrafr/lgtv_notifications
+   
+   |image66|
+
+   Avec filizilla, ajouter index.js à lgtv
+
+    |image67|
 
 1.4.2 Exécution du script de test
 =================================
+new1.js :
+
+ |image68|
+
+ .. code-block::
+
+    /script/new1.js
+
+Le téléviseur réclame une autorisation, la liaison est établie    
+
+ |image69| 
 
 1.4.3 Création de la scène
 ==========================
+
 
 1.5	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -695,3 +722,11 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 150px    
 .. |image65| image:: ../img/image65.webp
    :width: 600px    
+.. |image66| image:: ../img/image66.webp
+   :width: 500px    
+.. |image67| image:: ../img/image67.webp
+   :width: 450px       
+ .. |image68| image:: ../img/image68.webp
+   :width: 580px  
+ .. |image69| image:: ../img/image69.webp
+   :width: 580px   

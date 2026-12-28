@@ -201,15 +201,14 @@ Depuis un navigateur ou depuis Gladys Assistant:
 ===============
 .. admonition:: liste des commandes:
 
-   - /               *verifier ke statut du serveur*
-   - /upload         *téléverser un fichier vers le serveur*
-   - /backup/<>      *sauvegarde des bases de données de Gladys*
-   - /load_db        *Pour choisir une sauvegarde depuis un PC*
-   - /restore/<>     *restauration des bases de données Gladys*
-   - /script/<>      *exécution d'un script*
-   - /script/list<>  *afficher le contenu des conteneurs *nommés*
-   - /add_mod_<>     *ajout d'un package python ou lua*
-   - /ct/<>/         *'start', 'restart', 'stop' d'un conteneur*
+   - **/**               | *téléverser un fichier vers le serveur*
+   - **/backup/**<>      | *sauvegarde des bases de données de Gladys*
+   - **/load_db**        | *Pour choisir une sauvegarde depuis un PC*
+   - **/restore/**<>     | *restauration des bases de données Gladys*
+   - **/script/**<>      | *exécution d'un script*
+   - **/script/**list<>  | *afficher le contenu des conteneurs *nommés*
+   - **/add_mod**_<>     | *ajout d'un package python ou lua*
+   - **/ct/**<>/         | *'start', 'restart', 'stop' d'un conteneur*
 
 0.2.2 Usages des commandes
 ==========================
@@ -556,6 +555,8 @@ new1.js :
 Le téléviseur réclame une autorisation, la liaison est établie    
 
  |image69| 
+
+ |image65| 
 
 1.4.3 Création de la scène
 ==========================

@@ -545,17 +545,23 @@ https://www.npmjs.com/package/lgtv
 
 .. important::
 
-   Dans ce module ancien le fichiers new1.js et index.js n'existe plus dans le référentiel,: le téléchager depuis https://github.com/mgrafr/lgtv_notifications
+   Dans ce module ancien le fichiers new1.js et index.js n'existe plus dans le référentiel,: les téléchager depuis https://github.com/mgrafr/lgtv_notifications
    
-   |image66|
+   Avec filezilla, ajouter index.js à lgtv
 
-   Avec filizilla, ajouter index.js à lgtv
+  |image66|
 
-    |image67|
+   ou avec la console:
 
+   .. code-block::
+
+      cd /opt/server-api/js/node_modules/lgtv
+      wget https://raw.githubusercontent.com/mgrafr/lgtv_notifications/refs/heads/lgtv-notifications/index.js
+      
+    
 1.4.2 Exécution du script de test
 =================================
-new1.js :
+**new1.js** : le modifier suivant les besoins; le serveur js est du type "commonjs"
 
  |image68|
 

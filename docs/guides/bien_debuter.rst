@@ -307,6 +307,8 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
    |image44| 
 
+   |image65| 
+
    .. note::
 
       Des scripts pour lister les modules python et lua existent dans scrips(pour python) & lua/scripts(pour modules lua)
@@ -519,7 +521,20 @@ Le fichier log
 
 |image61|
 
-1.4	Sauvegarde des Bases de données
+1.4 Exécution d'uu script nodejs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Ce script concerne une notification sur un téléviseur LG 
+
+1.4.1 Installation du module "lgtv"
+===================================
+
+1.4.2 Exécution du script de test
+=================================
+
+1.4.3 Création de la scène
+==========================
+
+1.5	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -536,7 +551,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
   |image50|
 
-1.5	Restauration des Bases de données
+1.6	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -544,14 +559,14 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 |image44|
 
-1.6  Ajout d'un module python ou luarocks
+1.7  Ajout d'un module python ou luarocks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **lua**
 
 |image56|
 
 
-1.7  Scripts disponibles dans server-api
+1.8  Scripts disponibles dans server-api
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -562,7 +577,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    
 |image52|
 
-1.8 Appel direct des serveurs py lua et js
+1.9 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 1.8.1 LUA
 =========
@@ -664,6 +679,8 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 700px    
 .. |image56| image:: ../img/image56.webp
    :width: 700px 
+.. |image57| image:: ../img/image57.webp
+   :width: 700px    
 .. |image59| image:: ../img/image59.webp
    :width: 700px 
 .. |image60| image:: ../img/image60.webp
@@ -676,3 +693,5 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 700px      
 .. |image64| image:: ../img/image64.webp
    :width: 150px    
+.. |image65| image:: ../img/image65.webp
+   :width: 600px    

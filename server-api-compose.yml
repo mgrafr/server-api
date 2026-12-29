@@ -44,7 +44,7 @@ services:
   js:
 #    image: mgrafr/docker-js:v1  # Image docker.io
     image: ghcr.io/mgrafr/docker-js:1.0.1
-    container_name: js
+    container_name: docker-js
     volumes:
       - /opt/server-api/js/modules:/app/modules  # Monte le dossier local dans modules
       - /opt/server-api/js/node_modules:/app/node_modules  # Monte le dossier local dans node_modules

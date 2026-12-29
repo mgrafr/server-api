@@ -136,7 +136,7 @@ console.log("result.Id="+result.Id);
     req.end();
   });
 }
- function startExec(execId) {
+ function startExec(execId) {console.log("eid"+execId);
   return new Promise((resolve, reject) => {
     const req = http.request(
       {
@@ -318,14 +318,58 @@ fastify.get('/load_db', async (request, reply) => {
 });
 
 
-fastify.get('/add_mod_js', async (request, reply) => {
+fastify.get('/add_module/:type/:module', async (request, reply) => {
+  const module = request.params.module?.trim();
+   const type = request.params.type?.trim();
+  //const { type, module } = request.params;
+  try {
+   if (type  == "js") { var contenu = `#!/usr/bin/bash\nnpm install --save ${ module } `; var dir="modules";}
+  else if (type  == "lua") {var contenu = `#!/usr/bin/bash\nluarocks --lua-version=5.4 install ${ module } `;var dir="scripts";}
+  else return {message: `les modules doivent être js-<NOM> ou lua-<NOM>`};
+  fs.writeFileSync(type+'/'+dir+'/sc.sh', contenu, { 
+    mode: 0o775, 
+    flags: 'w'  
+   });
+} catch (err) {
+  console.error(err);
+}console.log('type='+{ type });
+ switch (type) {
+      case "js":
+      var cId = 'docker-js';var sys="/bin/sh";
+      break;
+      case "js":
+      var cId = 'docker-lua';var sys="bash";
+      break;
+      default:
+      break;
+ }
+  console.log("ct="+cId);
+ // Chemin vers le script à lire
+ const scriptSh = dir+'/sc.sh';
+ const conteneurId = cId;
+ const rep =  await createInstContainer(conteneurId,scriptSh,sys) 
+.then((output) => {
+    console.log(output);
+  })
+  .catch(console.error);
+  return {
+      succes: true,
+      message: `Ajout script ${scriptSh} à CMD.`,
+      docker: rep
+    };
+});
+
+
+
+
+/*fastify.get('/add_mod_js', async (request, reply) => {
   const url = request.query.url.trim();
   const name = request.query.name?.trim();
  if (!url || !isURL(url)) {
      return reply.code(400).send({ erreur: 'URL invalide.' });
   }
  if (!name) { return reply.code(400).send({ erreur: 'nom absent.' }); }
- // Chemin vers le répertoire js/node_modules*/
+ // Chemin vers le répertoire js/node_modules
   const uploadModjs = path.join(process.cwd(), 'js', 'node_modules', name)
   console.log("url="+url+" uploadModjs="+uploadModjs);
   try {
@@ -357,7 +401,7 @@ fastify.get('/add_mod_js', async (request, reply) => {
       message: `Module "${url}" ajouté avec succès.`,
       }
  });
-
+*/
 
 fastify.get('/add_mod_py/:texte', async (request, reply) => {
   // Validation de sécurité : empêche l'injection de commandes ou de caractères invalides
@@ -543,17 +587,18 @@ fastify.get('/script/:file', async (request, reply) => {
       case ".js": console.log("file="+file) ;
        /////const scriptPath = path.resolve('/opt/server-api/scripts/test.js');
       // Chemin vers le script à lire
-        const scriptPath = path.join(process.cwd(), 'js', 'modules', 'file');
+       const scriptJS = 'modules/'+file;
+      
       //const scriptPath = path.join('/opt/server-api/js/modules/',  file );
-const containerId = 'js'; 
-const rep =  await createInstContainer(containerId,scriptPath,"node") 
+const containerId = 'docker-js'; 
+const rep =  await createInstContainer(containerId,scriptJS,"node") 
 .then((output) => {
     console.log(output);
   })
   .catch(console.error);
   return {
       succes: true,
-      message: `Ajout script ${scriptPath} à CMD.`,
+      message: `Ajout script ${scriptJS} à CMD.`,
       docker: rep
     };
       break;
@@ -566,8 +611,7 @@ const rep =  await createInstContainer(containerId,scriptPath,"node")
         
         break;
       case ".lua": console.log("file="+file) ;
-      //const data ={ file: "main.lua"};
-      const data = {"file": file.toString()};
+       const data = {"file": file.toString()};
        console.log(JSON.stringify(data)); 
        const reponse = await axios.post('http://lua:5014/run/', data )
         .catch(error => console.error(error));

@@ -22,7 +22,7 @@ project\
 &nbsp;&nbsp; &nbsp;&nbsp; ├─ requirements.txt\
 &nbsp;&nbsp; ├─ lua   # Serveur LUA  \
 &nbsp;&nbsp; &nbsp;&nbsp; ├─ app.lua # LUA server docker\
-&nbsp;&nbsp; &nbsp;&nbsp; ├─ modules/  containing the Lua scripts\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ scripts/  containing the Lua scripts\
 &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; ├─ file.lua \
 &nbsp;&nbsp; ├─ scripts/  External scripts (.py, .sh, .lua)\
 &nbsp;&nbsp; &nbsp;&nbsp; ├─ test.py\
@@ -43,7 +43,7 @@ project\
 - [ ] http://**IP SERVER**:3004/script/\<SCRIPT_NAME ARG1 ARG2...\> // to run a script\
       // If an argument is composed of several words, it must be surrounded by quotation marks\
       // so that The shell considers it as a single argument.\
- - [ ] http://**IP SERVER**:3004/add_mod_py/\<MODULE PYTHON NAME\> // to add a module to requirements.txt\
+ - [ ] http://**IP SERVER**:3004/add_module/\<py lua js\>/\<MODULE NAME\> // to add a module to python, lua ou js\
       // note: if the installation is done under Docker\
  - [ ] http://**IP SERVER**:3004/add_mod_js/url=\<URL GIT REPOSITORY\>?name=<NAME> // to add a node module\
       // note: if the installation is done under Docker\
@@ -108,7 +108,7 @@ project\
 &nbsp;&nbsp; &nbsp;&nbsp; ├─ app.py // Flask\
 &nbsp;&nbsp; &nbsp;&nbsp; ├─ requirements.txt\
 &nbsp;&nbsp; ├─ lua   Serveur LUA Seulement Conteneur Docker\
-&nbsp;&nbsp; &nbsp;&nbsp; ├─ modules/ contains the uploaded js scripts\
+&nbsp;&nbsp; &nbsp;&nbsp; ├─ scripts/ contient les scripts js\
 &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; ├─ file.lua \
 &nbsp;&nbsp; ├─ scripts/         Scripts externes (.py, .sh,)\
 &nbsp;&nbsp; &nbsp;&nbsp; ├─ test.py\
@@ -129,7 +129,7 @@ project\
  - [ ] http://**IP SERVEUR**:3004/script/<NOM_SCRIPT ARG1 ARG2...\> // pour exécuter un script\
        // si un argument est composé de plusieurs mots il faut l’entourer de guillemets pour que\
        // le shell le considère comme un seul argument.\
-  - [ ] http://**IP SERVEUR**:3004/add_mod_py/\<NOM DU MODULE PYTHON\> // pour ajouter un module à requirements.txt\
+  - [ ] http://**IP SERVEUR**:3004/add_module/\<py lua js\>/\<NOM DU MODULE\> // pour ajouter un module py lua js\
        // note : si l'installation est effectuée sous Docker\
   - [ ] http://**IP SERVER**:3004/add_mod_js/url=\<URL GIT REPO\>?name=<NOM> // pour ajouter un module node\
       // note: if the installation is done under Docker\

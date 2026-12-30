@@ -143,6 +143,14 @@ serveur LUA
 
 |image43| 
 
+Serveur Python
+
+|image70|
+
+Serveur JS
+
+|image71| 
+
 0.1.1.6 Chemin de la BD de Gladys
 """""""""""""""""""""""""""""""""
 Le chemin est choisi dans gladys-compose.yml lors des son installation.
@@ -165,9 +173,9 @@ La sauvegarde de la base de données par server-api dépend donc de son emplacem
 
    Les serveurs SERVER-API et JS peuvent fonctionner sans Docker si nodejs est installé;ces serveurs restent indépendant et chacun ne peut éxécuter que certaines taches:
 
-   **server-api** permet la sauvegarde et la restauration des bases de données, requêtes /backup_bd et restore_bd
+   **server-api**  SEUL permet la sauvegarde et la restauration des bases de données, requêtes /backup_bd et restore_bd
 
-   Le serveurs PYTHON et LUA peuvent éxécuter des scripts si python et lua si=ont installés; exemple, 
+   Le serveurs PYTHON et LUA peuvent éxécuter des scripts si python et lua sont installés; exemple, 
    
    .. code-block::
    
@@ -187,8 +195,29 @@ La sauvegarde de la base de données par server-api dépend donc de son emplacem
 .. code-block::
 
    cd /opt/server-api
-   (sudo)node index.js   
+   (sudo)node index.js  
 
+0.1.2.2 Lancement du serveur Python
+"""""""""""""""""""""""""""""""""""
+.. code-block::
+
+   cd /opt/server-api/python-service
+   (sudo)python3 app.py
+
+0.1.2.3 Lancement du serveur LUA
+""""""""""""""""""""""""""""""""
+.. code-block::
+
+   cd /opt/server-api/lua
+   (sudo)lua5.4 app.lua  //si besoin modifier la version de lua
+
+0.1.2.3 Lancement du serveur JS
+"""""""""""""""""""""""""""""""   
+.. code-block::
+
+   cd /opt/server-api/js
+   (sudo)node server.js
+   
 0.2 Requêtes en http
 ^^^^^^^^^^^^^^^^^^^^
 Depuis un navigateur ou depuis Gladys Assistant:
@@ -216,7 +245,9 @@ Depuis un navigateur ou depuis Gladys Assistant:
    +----------------+----------------------------------------------+
    | /script/list<> |  *afficher le contenu des conteneurs nommés* |
    +----------------+----------------------------------------------+
-   | /add_mod_<>    |  *ajout d'un package python ou lua*          |
+   | /add_module<><>|  *ajout d'un package python js ou lua*       |
+   +----------------+----------------------------------------------+
+   | /add_mod_js<>  |  *ajout d'un package js par url(au lieu npm)*|
    +----------------+----------------------------------------------+
    | /ct/<>/        |  *'start', 'restart', 'stop' d'un conteneur* |
    +----------------+----------------------------------------------+
@@ -347,29 +378,25 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
    |image51| 
 
- .. admonition:: **/add_mod_py/<NOM DU MODULE PYTHON>**   //ajout d'un package python  
+ .. admonition:: **/add_module/<TYPE>><NOM MODULE>** //ajout d'un package   
 
    .. code-block::
 
-      /add_mod_py/<NOM DU MODULE PYTHON>
+      /add_module/<TYPE>/<<NOM DU MODULE>
+
+   .. note 
+
+      TYPE:
+      * py  : python
+      * lua : lua
+      * js  : js
 
    **réponses**
    
     - "info":"Le module <NOM MODULE> est déjà présent dans le fichier."
-    -  "info":"`Module <NOM MODULE> ajouté avec succès."
+    -  {"succes":true,"message":"Ajout script scripts/sc.sh à CMD."}
 
     |image21| 
-
-.. admonition:: **/add_mod_lua/<NOM DU MODULE LUA>   //ajout d'un module luarocks
- 
-   .. code-block::
-
-      add_mod_lua/<NOM DU MODULE LUA>
-
-   **réponses** :
-   
-     - "succes": true,
-     - "message": "Ajout script scripts/sc.sh à CMD."
 
    .. note::
 
@@ -748,3 +775,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 580px  
 .. |image69| image:: ../img/image69.webp
    :width: 580px   
+.. |image70| image:: ../img/image70.webp
+   :width: 370px  
+.. |image71| image:: ../img/image71.webp
+   :width: 580px     

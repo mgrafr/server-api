@@ -396,11 +396,9 @@ Depuis un navigateur ou depuis Gladys Assistant:
     - "info":"Le module <NOM MODULE> est déjà présent dans le fichier."
     -  {"succes":true,"message":"Ajout script scripts/sc.sh à CMD."}
 
-    |image21| 
+    .. note::
 
-   .. note::
-
-      la commande bash est enregistrée dans le fichier sc.ch ; ce fichier est exécuté dans le conteneur LUA
+       la commande bash est enregistrée dans le fichier sc.ch ; ce fichier est exécuté dans le conteneur LUA
 
       |image54| 
 
@@ -410,14 +408,6 @@ Depuis un navigateur ou depuis Gladys Assistant:
       - /usr/share/lua/5.4/luarocks
 
       |image55| 
-
-.. admonition:: **/add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>**  //ajout d'un module JS    
-
-   .. code-block::
-
-      /add_mod_js?url=<NOM DU MODULE JS>&<NOM DU MODULE>
-
-    **réponse:**     
 
 .. admonition:: **/ct/<NOM CONTENEUR>/<COMMANDE>**   //'start','restart','stop' d'un conteneur      
 
@@ -779,3 +769,5 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 370px  
 .. |image71| image:: ../img/image71.webp
    :width: 580px     
+.. |image72| image:: ../img/image72.webp
+   :width: 650px   

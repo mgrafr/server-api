@@ -423,11 +423,17 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
    l'url à utilser est **http://127.0.0.1:3004** ou **http://localhost:3004**
 
-1.1	Exécution d'un script bash
+1.1  Ajout d'un module python, luarocks ou js
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**lua**
+
+|image56|
+
+1.2	Exécution d'un script bash
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 |image22|
 
-1.1.1 Téléversement du script bash
+1.2.1 Téléversement du script bash
 ==================================
 Ici on téléverse le script fabric.sh du § :ref:`1.2 Exécution du script python lancer par un svript bash`
 
@@ -435,7 +441,7 @@ Ici on téléverse le script fabric.sh du § :ref:`1.2 Exécution du script pyth
 
 |image31|
 
-1.1.2 Exécution du script
+1.2.2 Exécution du script
 =========================
 
 Exemple pour une notification Pushover:
@@ -468,13 +474,13 @@ Exemple pour une notification Pushover:
 
 |image39|
 
-1.1.3 Résultat
+1.2.3 Résultat
 ==============
 réception de la notification:
 
 |image23|
 
-1.2 Exécution d'un script lua
+1.3 Exécution d'un script lua
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **Faire un /upload du fichier depuis le pc où il se trouve**  voir ce § :ref:`1.1.1 Téléversement du script bash`
 
@@ -484,15 +490,15 @@ autre exemple : avec le script /opt/server-api/scripts/list_mod_vol.sh
 
 |image53|
 
-1.3 Exécution d'uu script python 
+1.4 Exécution d'uu script python 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.3.1 Autre exemple d'une notification Pushover
+1.4.1 Autre exemple d'une notification Pushover
 ===============================================
 |image41|
 
 |image40|
 
-1.3.2 Script python lancé par un script bash
+1.4.2 Script python lancé par un script bash
 ============================================
 Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs, dans une base de données mysql distante ; dz execute fabric.sh; qui lance fabfile.py;
 
@@ -508,7 +514,7 @@ Concerne une migration depuis domoticz ; enregistrement des valeurs de capteurs,
 
 |image37|
 
-1.3.2.1 installation du module python fabric2
+1.4.2.1 installation du module python fabric2
 """""""""""""""""""""""""""""""""""""""""""""
 .. note::
 
@@ -530,7 +536,7 @@ L'enregistrement dans la base de données distante mySQL est effectué:
 
 |image62|
 
-1.3.2.3 les différents scripts py
+1.4.2.3 les différents scripts py
 """""""""""""""""""""""""""""""""
 connect.py FICHIER CONFIG
 
@@ -548,11 +554,11 @@ Le fichier log
 
 |image61|
 
-1.4 Exécution d'uu script nodejs
+1.5 Exécution d'uu script nodejs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Ce script concerne une notification sur un téléviseur LG 
 
-1.4.1 Installation du module "lgtv"
+1.5.1 Installation du module "lgtv"
 ===================================
 https://www.npmjs.com/package/lgtv
 
@@ -576,7 +582,7 @@ https://www.npmjs.com/package/lgtv
       wget https://raw.githubusercontent.com/mgrafr/lgtv_notifications/refs/heads/lgtv-notifications/index.js
       
     
-1.4.2 Exécution du script de test
+1.5.2 Exécution du script de test
 =================================
 **new1.js** : le modifier suivant les besoins; le serveur js est du type "commonjs"
 
@@ -592,11 +598,11 @@ Le téléviseur réclame une autorisation, la liaison est établie
 
  |image65| 
 
-1.4.3 Création de la scène
+1.5.3 Création de la scène
 ==========================
 
 
-1.5	Sauvegarde des Bases de données
+1.6	Sauvegarde des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -613,7 +619,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
   |image50|
 
-1.6	Restauration des Bases de données
+1.7	Restauration des Bases de données
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. note::
 
@@ -621,11 +627,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 |image44|
 
-1.7  Ajout d'un module python ou luarocks
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-**lua**
 
-|image56|
 
 
 1.8  Scripts disponibles dans server-api
@@ -641,7 +643,7 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 1.9 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.8.1 LUA
+1.9.1 LUA
 =========
 
 |image45|

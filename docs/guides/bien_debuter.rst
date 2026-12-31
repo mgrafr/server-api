@@ -415,7 +415,14 @@ Depuis un navigateur ou depuis Gladys Assistant:
 
       /ct/<NOM CONTENEUR>/<COMMANDE>
 
-   **réponse**:   
+   |image73|   
+
+   **réponse**: 
+   - {
+  "succes": true,
+  "message": " \"docker-lua\" : \"stop\" ",
+  "docker": "Conteneur docker-lua stop?t=10 avec succès."
+}
 
 1.Requêtes depuis Gladys Assistant
 ----------------------------------
@@ -773,3 +780,5 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 580px     
 .. |image72| image:: ../img/image72.webp
    :width: 650px   
+.. |image73| image:: ../img/image73.webp
+   :width: 400px   

@@ -650,10 +650,30 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 1.9 Appel direct des serveurs py lua et js
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. IMPORTABT::
+
+   ne concerbe que l'exécution des scripts; ces deniers doivent être téléversés sur le serveur si server-api est installé ou téléversés par filezilla dans : 
+   
+   - le répertoire "/opt/server-api/scripts" pour python
+   - le répertoire "/opt/server-api/lua/scripts" pour lua
+   - le répertoire "/opt/server-api/js/modules" pour js
+   
 1.9.1 LUA
 =========
 
 |image45|
+
+1.9.2 Python-service
+====================
+.. warning::
+
+   concerne piyhon; Si les scipts nécessitent des packages complémentaires, il faut les installer manuellement:
+
+   - modifier requirements.txt
+   - redémarrer le ct iython-service
+
+|image74|
+
 
 
 .. |image10| image:: ../img/image10.webp
@@ -782,3 +802,5 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
    :width: 650px   
 .. |image73| image:: ../img/image73.webp
    :width: 400px   
+.. |image74| image:: ../img/image74.webp
+   :width: 700px  

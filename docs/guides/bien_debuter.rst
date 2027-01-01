@@ -775,22 +775,94 @@ comme au § :ref:`2.1 Server-api + Python , JS ou les deux`; **il n'y a pas de v
        ports:
          - "${PORT_WEB_JS}:5024"
 
-2.4 Python-service seul
+2.4 server-api seul
+^^^^^^^^^^^^^^^^^^^
+2.4.1 avec Docker
+=================
+le fichier  :darkblue:`server-api-compose.yml`:
+
+comme au § :ref:`2.1 Server-api + Python , JS ou les deux`; **il n'y a pas de volume nommé**, UNIQUEMENT LE SERVICE "api"
+
+2.4.2 sans Docker, avec node
+============================
+- installer node: https://nodejs.org/en/download 
+- installer server-api : voir le § :ref:`0.1.1 installation docker indépendante de Gladys`
+- supprimer (non obligatoire) les repertoires Python-service, lua & js
+- avec la console
+
+.. code-block::
+
+   cd /opt/server-api
+   node index.js
+   
+2.5 Python-service seul
 ^^^^^^^^^^^^^^^^^^^^^^^
 sans server-api
-
-2.4.1  avec Docker
+2.5.1 avec Docker
 =================
+- executer le docker-compose du référentiel 
 
-2.4.2  sans Docker, avec node
+.. code-block::
+
+   docker compose -f docker-compose.yml up -d
+
+2.5.2  sans Docker, avec node
 =============================
+python doit être installé: https://www.python.org/downloads/source/
 
-2.5 Lua seul
+les dépendances suivantes devront être installées:
+
+- Flask, request, jsonify
+- subprocess, os, flask_cors
+- pour lancer le serveur: 
+
+.. code-block::
+
+   python app.py
+   
+2.6 Lua seul
 ^^^^^^^^^^^^
+2.6.1 avec Docker
+=================
+- executer le lua-compose du référentiel 
 
-2.6 Javascript seul
+.. code-block::
+
+   docker compose -f lua-compose.yml up -d
+
+ 2.6.2  sans Docker, avec lua
+=============================
+lua doit être installé:https://www.lua.org/download.html 
+
+les dépendances suivantes devront être installées:
+
+-  liblua5.4-dev # suivant version de lua
+-  luarocks, libssl-dev,
+-  luafilesystem, http, lua-cjson 
+
+.. code-block::
+
+   lua5.4 app.py # suivant version de lua
+
+2.7 Javascript seul
 ^^^^^^^^^^^^^^^^^^^
+2.7.1 avec Docker
+=================
+- executer le docker-compose du référentiel 
 
+.. code-block::
+
+   docker compose -f docker-compose.yml up -d
+
+2.7.2  sans Docker, avec node
+==============================
+- voir ce § pour installer node  :ref:`2.4.2 sans Docker, avec node`
+- lancer le serveur
+
+.. code-block::
+
+   node server.js
+   
 
 .. |image10| image:: ../img/image10.webp
    :width: 600px

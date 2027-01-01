@@ -62,11 +62,12 @@ Exemple pour server-api, avec la console en root:
     - python-service pour python
     - lua pour LUA
     - js pour javascript node
-    - python_packages (conteneur nommé)
+    - python_packages (conteneur nommé, lié à python-service)
+    - lua_modules (conteneur nommé, lié à lua)
    
    .. note:: 
 
-      Python utilise aussi un conteneur nommé python_packages; en supprimant le service python-service, supprimer aussi ce conteneur 
+      en supprimant le service python-service ou le service lua , supprimer aussi le onteneur nommé associé
    
    .. code-block:: 
 
@@ -674,6 +675,117 @@ Les sauvegardes depuis gladys sont enregistrées dans le serveur :
 
 |image74|
 
+2.Installation suivant le besoin
+--------------------------------
+Résumé de l'installation à effectuer suivant les besoins
+
+- télecharger "server-api" comme indiqué dans le § :ref:`0.1.1 installation docker indépendante de Gladys`
+- supprimer les répertoires non utilisés
+- modifier le fichier server-apicompose.yml et choisir l'image de docker.io ou de  ghcr.io
+- lancer les serveurs avec la commande docker compose
+
+2.1 Server-api + Python , JS ou les deux
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+- supprimer les répertoires "lua" et "js"
+  
+  .. code-block::
+
+     services:
+       api:
+         image: ghcr.io/mgrafr/server-api:1.0.3
+         # image: mgrafr/server-api:v9
+         container_name: server-api
+         ports:
+           - "${PORT_WEB_SERVER_API:-3004}:3004"
+         environment:
+           - NODE_ENV=production
+           - USER=root
+         volumes:
+           - /opt/server-api:/fastify
+           - /var/run/docker.sock:/var/run/docker.sock
+           - /var/gladysassistant:/var/gladysassistant
+           - /data:/data
+         restart: unless-stopped
+
+       python-service:
+         image: mgrafr/python-service:v4
+     #   image: ghcr.io/mgrafr/python-service:1.0.4
+         container_name: python-service
+         ports:
+           - "${PORT_WEB_PY_SERVICE}:5004"
+         environment:
+           - NODE_ENV=production
+           - PYTHONUNBUFFERED=1
+         volumes:
+           - /opt/server-api/scripts:/opt/server-api/scripts
+           - /opt/server-api/python-service/requirements.txt:/app/requirements.txt
+           - python_packages:/opt/venv/lib/python3.12/site-packages # Garde les paquets en cache
+         command: >
+           sh -c "pip install --no-cache-dir --break-system-packages -r requirements.txt && \
+           gunicorn app:app --bind 0.0.0.0:5004"
+         restart: unless-stopped
+     volumes:
+       python_packages:
+
+Avec la console:
+
+.. code-block::
+
+   cd /opt
+   rm -R js && rm -R lua
+   # télécharger l'app server-api avec git ou wget
+   cd server-api
+   nano server-api-compose.yml # modifier le fichier
+   docker compose -f server-api-compose.yml up -d
+   
+2.2 Server-api + lua
+^^^^^^^^^^^^^^^^^^^^
+Comme ci-dessus mais en supprimant Python-service  et js
+
+.. code-block::
+
+     lua:
+       image: mgrafr/docker-lua:v2  # Image avec Lua + Luarocks
+       # image: ghcr.io/mgrafr/docker-lua:1.0.2
+       container_name: docker-lua
+       volumes:
+         - /opt/server-api/lua/scripts:/app/scripts  # Montage des scripts locaux
+         - lua_modules:/usr/local/share/lua/5.4 # Montage moudules luarocks 
+       ports:
+         - "${PORT_WEB_LUA}:5014"   # Expose le port 5104 du conteneur sur le port 5104 de l'hôte
+   volumes:
+     lua_modules:  # modules luarocks  
+
+2.3 Server-api + js
+^^^^^^^^^^^^^^^^^^^  
+comme au § :ref:`2.1 Server-api + Python , JS ou les deux`; **il n'y a pas de volume nommé**
+
+.. code-block::
+
+   js:
+   #    image: mgrafr/docker-js:v1  # Image docker.io
+       image: ghcr.io/mgrafr/docker-js:1.0.1
+       container_name: docker-js
+       volumes:
+         - /opt/server-api/js:/app/  # Monte le dossier local dans modules
+       ports:
+         - "${PORT_WEB_JS}:5024"
+
+2.4 Python-service seul
+^^^^^^^^^^^^^^^^^^^^^^^
+sans server-api
+
+2.4.1  avec Docker
+=================
+
+2.4.2  sans Docker, avec node
+=============================
+
+2.5 Lua seul
+^^^^^^^^^^^^
+
+2.6 Javascript seul
+^^^^^^^^^^^^^^^^^^^
 
 
 .. |image10| image:: ../img/image10.webp

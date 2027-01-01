@@ -681,12 +681,12 @@ Résumé de l'installation à effectuer suivant les besoins
 
 - télecharger "server-api" comme indiqué dans le § :ref:`0.1.1 installation docker indépendante de Gladys`
 - supprimer les répertoires non utilisés
-- modifier le fichier server-apicompose.yml et choisir l'image de docker.io ou de  ghcr.io
+- modifier le fichier server-api-compose.yml et choisir l'image de docker.io ou de  ghcr.io
 - lancer les serveurs avec la commande docker compose
 
 2.1 Server-api + Python , JS ou les deux
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-- supprimer les répertoires "lua" et "js"
+- supprimer les répertoires "lua" et "js" de :darkblue:`server-api-compose.yml`
   
   .. code-block::
 
@@ -742,8 +742,11 @@ Avec la console:
 ^^^^^^^^^^^^^^^^^^^^
 Comme ci-dessus mais en supprimant Python-service  et js
 
+le fichier  :darkblue:`server-api-compose.yml`:
+
 .. code-block::
 
+     api: #service identique à ci-dessus 
      lua:
        image: mgrafr/docker-lua:v2  # Image avec Lua + Luarocks
        # image: ghcr.io/mgrafr/docker-lua:1.0.2
@@ -762,6 +765,7 @@ comme au § :ref:`2.1 Server-api + Python , JS ou les deux`; **il n'y a pas de v
 
 .. code-block::
 
+   api: # ne pas modifier ce service
    js:
    #    image: mgrafr/docker-js:v1  # Image docker.io
        image: ghcr.io/mgrafr/docker-js:1.0.1

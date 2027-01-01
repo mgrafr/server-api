@@ -825,6 +825,7 @@ les dépendances suivantes devront être installées:
 2.6.1 avec Docker
 =================
 - executer le lua-compose du référentiel 
+- |image75|
 
 .. code-block::
 
@@ -849,6 +850,7 @@ les dépendances suivantes devront être installées:
 2.7.1 avec Docker
 =================
 - executer le docker-compose du référentiel 
+- |image76|
 
 .. code-block::
 

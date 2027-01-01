@@ -994,3 +994,7 @@ les dépendances suivantes devront être installées:
    :width: 400px   
 .. |image74| image:: ../img/image74.webp
    :width: 700px  
+.. |image75| image:: ../img/image75.webp
+   :width: 500px  
+.. |image76| image:: ../img/image76.webp
+   :width: 550px  
